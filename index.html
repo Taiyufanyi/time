@@ -443,7 +443,7 @@ details.imp .btns small{margin-right:auto;color:var(--faint);font-size:12px}
 .inclist b{font-size:14px;white-space:nowrap}
 /* phone: tabs become a bottom bar */
 @media (max-width:640px){
-  .top .tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;border-radius:0;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+  .top .tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;border-radius:0;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
   .top .tabs button{color:var(--muted);padding:9px 0;border-radius:10px;font-size:14px}
   .top .tabs button[aria-selected="true"]{background:var(--accent-soft);color:var(--accent);box-shadow:none;font-weight:700}
   main.wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
@@ -482,6 +482,40 @@ details.imp .btns small{margin-right:auto;color:var(--faint);font-size:12px}
 .facts .ffocus b{color:var(--cc);font-size:21px;font-weight:800}
 .inclist li.iedit{display:block;padding:10px 0}
 .inclist li.iedit .incf{padding:12px;background:var(--sunk);border-radius:10px}
+/* income review */
+.kpi b.up{color:var(--p1)}
+.kpi b.down{color:var(--warn)}
+.cc.money{grid-template-columns:42px minmax(0,1fr)}
+.cc.money .col{cursor:default}
+/* diary */
+.dfilter{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:8px;margin-top:12px}
+.dlist{display:flex;flex-direction:column;gap:14px}
+.dmonth{font-family:var(--f-display);font-weight:700;font-size:16px;color:var(--muted);margin-top:6px}
+.dcard{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--cc);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.dhead{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px}
+.dtag{font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--cc) 16%,var(--surface));color:var(--cc)}
+.ddate{color:var(--muted)}
+.dmood{display:flex;align-items:center;gap:4px;margin-left:auto;color:var(--muted)}
+.mface svg{width:18px;height:18px;display:block}
+.dtitle{margin:0;font-size:17px;font-family:var(--f-display);overflow-wrap:anywhere}
+.dbody{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75}
+.dbody.clamp{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.linkbtn{border:0;background:none;color:var(--accent);padding:0;font-size:13px;align-self:flex-start}
+.dfuture{background:color-mix(in srgb,var(--cc) 8%,var(--sunk));border-radius:8px;padding:10px 12px}
+.dfuture span{font-size:12px;font-weight:700;color:var(--cc)}
+.dfuture p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-style:italic}
+.dfoot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px}
+.dfoot .muted{margin-right:auto;font-size:12px}
+.pager{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:18px;font-size:13px}
+.pager .iconbtn:disabled{opacity:.35}
+.deform{display:flex;flex-direction:column;gap:10px}
+.deform label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.deform .drow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.deform textarea{line-height:1.7;resize:vertical}
+.dsw{width:22px;height:22px;border-radius:6px;border:0;padding:0}
+.dce{grid-template-columns:22px minmax(0,1fr) auto}
+#d-catedit{margin-top:12px}
+@media (max-width:640px){.top .tabs button{font-size:13px}.dfilter{grid-template-columns:1fr}}
 </style>
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
@@ -496,6 +530,7 @@ details.imp .btns small{margin-right:auto;color:var(--faint);font-size:12px}
       <button role="tab" id="tab-todo" aria-selected="false">待办</button>
       <button role="tab" id="tab-habit" aria-selected="false">习惯</button>
       <button role="tab" id="tab-goal" aria-selected="false">目标</button>
+      <button role="tab" id="tab-diary" aria-selected="false">日记</button>
       <button role="tab" id="tab-review" aria-selected="false">复盘</button>
     </div>
     <div class="status" id="status" data-m="loading"><i></i><span>连接中…</span></div>
@@ -643,6 +678,29 @@ details.imp .btns small{margin-right:auto;color:var(--faint);font-size:12px}
         <div class="panel"><div class="ph"><h2>进项明细</h2></div><ul class="inclist" id="inc-list"></ul></div>
       </div>
     </div>
+    <div class="panel" style="margin-top:18px">
+      <div class="rbar" style="margin-bottom:14px"><h2 class="ptitle">进项复盘</h2><div class="seg" id="ir-seg"><button type="button" data-p="M">月</button><button type="button" data-p="Q">季度</button><button type="button" data-p="Y">年</button></div><button class="iconbtn" id="ir-prev" aria-label="上一期">‹</button><span id="ir-title" class="rtitle"></span><button class="iconbtn" id="ir-next" aria-label="下一期">›</button><button class="ghost sp" id="ir-now">本期</button></div>
+      <div class="kpis" id="ir-kpis"></div>
+      <div class="r2" style="margin-bottom:0">
+        <div><div class="ph"><h2>来源占比</h2></div><div class="cats" id="ir-by"></div></div>
+        <div><div class="ph"><h2 id="ir-chart-t">每月进项</h2></div><div id="ir-chart"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIARY -->
+  <section class="view" id="v-diary" hidden>
+    <div class="rbar">
+      <h1>日记</h1>
+      <button type="button" class="primary sp" id="d-new">写日记</button>
+    </div>
+    <div class="panel" style="margin-bottom:18px">
+      <div class="chips" id="d-cats"></div>
+      <div id="d-catedit" class="srcedit" hidden></div>
+      <div class="dfilter"><select class="field" id="d-month" aria-label="按月份筛选"></select><input class="field" id="d-q" placeholder="搜索日记内容" autocomplete="off" aria-label="搜索日记"></div>
+    </div>
+    <div id="d-list" class="dlist"></div>
+    <div class="pager" id="d-pager"></div>
   </section>
 
   <!-- REVIEW -->
@@ -699,6 +757,19 @@ details.imp .btns small{margin-right:auto;color:var(--faint);font-size:12px}
     <p class="cm-tip">改名、换颜色、调顺序会马上生效，旧记录跟着一起变。关键词用空格隔开，写事项时按关键词自动选分类。勾了「重点」的分类会显示在复盘页顶部。</p>
     <div id="cm-list" class="cmlist"></div>
     <button type="button" class="ghost" id="cm-add">+ 新增分类</button>
+  </div>
+</div>
+<div class="modal" id="dmodal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="de-title-h">
+    <form id="de-form" class="deform" autocomplete="off">
+      <div class="ph"><h2 id="de-title-h">写日记</h2><div style="display:flex;gap:8px"><button type="button" class="ghost" id="de-cancel">取消</button><button type="submit" class="primary">保存</button></div></div>
+      <div class="drow"><label>日期<input class="field" type="date" id="de-d"></label><label>时间<input class="field" type="time" id="de-t"></label></div>
+      <div class="label">分类</div><div class="chips" id="de-cats"></div>
+      <div class="label">心情</div><div class="moods" id="de-mood" style="margin-bottom:0"></div>
+      <label>标题（可不填）<input class="field" id="de-title" maxlength="40" placeholder="一句话概括今天"></label>
+      <label>记录内容<textarea class="field" id="de-body" rows="8" placeholder="今天发生了什么？有什么想法？"></textarea></label>
+      <label>当下对未来的自己想说的话<textarea class="field" id="de-future" rows="3" placeholder="写给一年后、五年后的自己"></textarea></label>
+    </form>
   </div>
 </div>
 <div class="modal" id="txtmodal" hidden>
@@ -784,8 +855,8 @@ const isEmpty=o=>!o.entries.length&&!o.mood&&!(o.notes||[]).some(x=>x&&x.trim())
 
 /* persistence: cloud (private per person) or this browser */
 const LS='timeledger-v1';
-function lsLoad(){try{const o=JSON.parse(localStorage.getItem(LS)||'{}');days=o.days||{};timer=o.timer||null;setCats(o.cats);tasks=Array.isArray(o.tasks)?o.tasks:[];trun=o.trun||null;habits=o.habits||{list:[],log:{}};ensureHabits();money=o.money||{};ensureMoney()}catch(e){}}
-function lsSave(){try{localStorage.setItem(LS,JSON.stringify({days,timer,cats:CATS,tasks,trun,habits,money}))}catch(e){flash('浏览器不允许保存，本次记录刷新后会丢失')}}
+function lsLoad(){try{const o=JSON.parse(localStorage.getItem(LS)||'{}');days=o.days||{};timer=o.timer||null;setCats(o.cats);tasks=Array.isArray(o.tasks)?o.tasks:[];trun=o.trun||null;habits=o.habits||{list:[],log:{}};ensureHabits();money=o.money||{};ensureMoney();diary=o.diary||{};ensureDiary()}catch(e){}}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify({days,timer,cats:CATS,tasks,trun,habits,money,diary}))}catch(e){flash('浏览器不允许保存，本次记录刷新后会丢失')}}
 const q={};
 function enqueue(id,fn){q[id]=(q[id]||Promise.resolve()).then(fn).catch(err=>{
   if(err&&err.code==='unavailable') return new Promise(r=>setTimeout(r,800+Math.random()*800)).then(fn).catch(()=>flash('保存失败，请检查网络后再改一次'));
@@ -1089,12 +1160,13 @@ async function saveFile(name,text,type){
   catch(e){try{await navigator.clipboard.writeText(text);flash('已复制到剪贴板')}catch(_){flash('当前环境无法导出')}}
 }
 const inApp=()=>!!window.plus;
-const backupText=()=>JSON.stringify({app:'timeledger',v:3,cats:CATS,days,tasks,habits,money});
+const backupText=()=>JSON.stringify({app:'timeledger',v:4,cats:CATS,days,tasks,habits,money,diary});
 $('#backup').onclick=()=>{if(inApp())openTxt('backup');else saveFile(`时间复盘备份-${today()}.json`,backupText(),'application/json')};
 $('#restore').onclick=()=>{if(inApp())openTxt('restore');else $('#restore-file').click()};
 function restoreText(txt){
   try{const o=JSON.parse(txt);if(!o||!o.days)throw 0;let n=0;
     if(o.habits&&Array.isArray(o.habits.list)){o.habits.list.forEach(h=>{if(h&&h.id&&!habits.list.some(x=>x.id===h.id))habits.list.push(h)});Object.entries(o.habits.log||{}).forEach(([d,m])=>{const t=habits.log[d]||(habits.log[d]={});Object.entries(m||{}).forEach(([k,v])=>{if(!(k in t))t[k]=v})});saveBlob('habits')}
+    if(o.diary){(o.diary.cats||[]).forEach(c=>{if(c&&c.k&&!diary.cats.some(x=>x.k===c.k))diary.cats.push(c)});(o.diary.list||[]).forEach(x=>{if(x&&x.id&&!diary.list.some(y=>y.id===x.id))diary.list.push(x)});saveBlob('diary')}
     if(o.money){(o.money.srcs||[]).forEach(x=>{if(x&&x.k&&!srcOf(x.k))money.srcs.push(x)});(o.money.goals||[]).forEach(g=>{if(g&&g.id&&!money.goals.some(x=>x.id===g.id))money.goals.push(g)});(o.money.inc||[]).forEach(i=>{if(i&&i.id&&!money.inc.some(x=>x.id===i.id))money.inc.push(i)});saveBlob('money')}
     if(Array.isArray(o.tasks)){let k=0;o.tasks.forEach(t=>{if(t&&t.id&&t.t&&!tasks.some(x=>x.id===t.id)){tasks.push(t);k++}});if(k)saveTasks()}
     if(Array.isArray(o.cats)){let add=0;o.cats.forEach(c=>{if(c&&c.k&&c.n&&!CAT[c.k]){CATS.push({...c});add++}});if(add){setCats(CATS);saveCats()}}
@@ -1140,7 +1212,7 @@ function closeCats(){$('#catmodal').hidden=true;saveCats();renderTimerChips();re
 document.addEventListener('click',e=>{if(e.target.closest('[data-open-cats]'))openCats()});
 $('#cm-close').onclick=closeCats;
 $('#catmodal').addEventListener('click',e=>{if(e.target.id==='catmodal')closeCats()});
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#txtmodal').hidden)$('#txtmodal').hidden=true;else if(!$('#catmodal').hidden)closeCats()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#dmodal').hidden){closeDiaryEditor();return}if(!$('#txtmodal').hidden)$('#txtmodal').hidden=true;else if(!$('#catmodal').hidden)closeCats()});
 function catChanged(){setCats(CATS);saveCats();renderTimerChips();renderFormChips();renderAll()}
 $('#cm-list').addEventListener('input',e=>{const r=e.target.closest('.cmrow'),f=e.target.dataset.f;if(!r||!f)return;const c=CAT[r.dataset.k];
   if(f==='star'){c.star=e.target.checked?1:0;catChanged();return}
@@ -1295,7 +1367,7 @@ function moodDist(dates){const td=today(),c=[0,0,0,0,0,0];let n=0;dates.filter(d
 const DEF_HABITS=['护肤','早睡','控制饮食','早起','吃维生素'];
 let habits={list:[],log:{}},hbWeek=weekKey(today()),hbPer='W',hbAnchor=today(),hbEdit=false,hbDelArm=null;
 const saveTs={};
-function saveBlob(name){clearTimeout(saveTs[name]);saveTs[name]=setTimeout(()=>{delete saveTs[name];if(mode!=='cloud'){lsSave();return}const b=JSON.parse(JSON.stringify(name==='habits'?habits:money));enqueue(name,()=>col.doc(name).set(b))},300)}
+function saveBlob(name){clearTimeout(saveTs[name]);saveTs[name]=setTimeout(()=>{delete saveTs[name];if(mode!=='cloud'){lsSave();return}const b=JSON.parse(JSON.stringify(name==='habits'?habits:name==='diary'?diary:money));enqueue(name,()=>col.doc(name).set(b))},300)}
 function ensureHabits(){if(!habits||!Array.isArray(habits.list))habits={list:[],log:{}};if(!habits.log||typeof habits.log!=='object')habits.log={};if(!habits.init){habits.init=1;if(!habits.list.length)habits.list=DEF_HABITS.map((n,i)=>({id:'h'+i,n}))}}
 ensureHabits();
 const hv=(d,id)=>(habits.log[d]||{})[id]||0;
@@ -1370,7 +1442,7 @@ function goalForm(g){const v=g||{icon:'💰',n:'',target:'',src:[]},id=g?g.id:'n
 <div class="label">计入哪些来源（不选就是全部来源）</div><div class="chips">${money.srcs.map(s=>`<button type="button" class="chip" style="--cc:${srcCol(s.k)}" data-gsrc="${s.k}" aria-pressed="${(v.src||[]).includes(s.k)}"><i></i>${esc(s.n)}</button>`).join('')}</div>
 <div class="dacts">${g?`<button type="button" class="ghost danger${gDelArm===g.id?' armed':''}" data-ga="del">${gDelArm===g.id?'确认删除':'删除目标'}</button>`:''}<button type="button" class="ghost" data-ga="cancel">取消</button><button type="submit" class="primary">保存</button></div></form>`}
 function renderGoal(force){
-  if($('#v-goal').hidden)return;
+  if($('#v-goal').hidden)return;setTimeout(renderIncReview,0);
   document.querySelectorAll('#g-seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===gPer));
   $('#g-title').textContent=perTitle(gPer,gAnchor);
   const ds=rangeOf(gPer,gAnchor),td=today(),s=ds[0],e=ds[ds.length-1];
@@ -1443,7 +1515,120 @@ $('#inc-list').addEventListener('submit',e=>{const f=e.target.closest('[data-ief
 $('#g-seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){gPer=b.dataset.p;gEdit=null;renderGoal(true)}});
 $('#g-prev').onclick=()=>{gAnchor=shiftAnchor(gPer,gAnchor,-1);gEdit=null;renderGoal(true)};$('#g-next').onclick=()=>{gAnchor=shiftAnchor(gPer,gAnchor,1);gEdit=null;renderGoal(true)};$('#g-now').onclick=()=>{gAnchor=today();renderGoal(true)};
 
+/* ===== 进项复盘 ===== */
+let irPer='M',irAnchor=today();
+function irRange(per,anchor){const a=pd(anchor);if(per==='Q'){const q=Math.floor(a.getMonth()/3);const s=new Date(a.getFullYear(),q*3,1),e=new Date(a.getFullYear(),q*3+3,0);return [ymd(s),ymd(e)]}
+  if(per==='Y')return [`${a.getFullYear()}-01-01`,`${a.getFullYear()}-12-31`];return [ymd(new Date(a.getFullYear(),a.getMonth(),1)),ymd(new Date(a.getFullYear(),a.getMonth()+1,0))]}
+function irShift(n){const a=pd(irAnchor);a.setDate(1);if(irPer==='M')a.setMonth(a.getMonth()+n);else if(irPer==='Q')a.setMonth(a.getMonth()+3*n);else a.setFullYear(a.getFullYear()+n);irAnchor=ymd(a);renderIncReview()}
+function irTitle(){const a=pd(irAnchor);return irPer==='M'?`${a.getFullYear()}年${a.getMonth()+1}月`:irPer==='Q'?`${a.getFullYear()}年 第${Math.floor(a.getMonth()/3)+1}季度`:`${a.getFullYear()}年`}
+const incIn=(s,e)=>money.inc.filter(i=>i.d>=s&&i.d<=e);
+const sumOf=a=>a.reduce((x,i)=>x+(+i.amt||0),0);
+function moneyStep(max){const raw=max/4,p=Math.pow(10,Math.floor(Math.log10(Math.max(raw,1))));for(const m of [1,2,2.5,5,10])if(m*p>=raw)return m*p;return 10*p}
+const yuanShort=v=>v>=10000?(Math.round(v/1000)/10)+'万':String(Math.round(v));
+function stackCols(cols){
+  const max=Math.max(1,...cols.map(c=>c.sum)),step=moneyStep(max),top=Math.ceil(max/step)*step;
+  let gl='',yl='';for(let v=0;v<=top+1e-9;v+=step){const p=v/top*100;gl+=`<div class="gl" style="bottom:${p}%"></div>`;yl+=`<b style="bottom:${p}%">${yuanShort(v)}</b>`}
+  const bars=cols.map(c=>`<div class="col" title="${c.title} · ${yuan(c.sum)}">${c.parts.map(p=>`<span style="--cc:${srcCol(p.k)};height:${p.v/top*100}%"></span>`).join('')}</div>`).join('');
+  return `<div class="cc money"><div class="yax">${yl}</div><div class="plot">${gl}<div class="bars">${bars}</div></div><div class="xl">${cols.map(c=>`<b class="${c.on?'on':''}">${c.label}</b>`).join('')}</div></div>`}
+function renderIncReview(){
+  if($('#v-goal').hidden)return;
+  document.querySelectorAll('#ir-seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===irPer));
+  $('#ir-title').textContent=irTitle();
+  const [s,e]=irRange(irPer,irAnchor),list=incIn(s,e),total=sumOf(list),td=today();
+  const pa=pd(irAnchor);pa.setDate(1);if(irPer==='M')pa.setMonth(pa.getMonth()-1);else if(irPer==='Q')pa.setMonth(pa.getMonth()-3);else pa.setFullYear(pa.getFullYear()-1);
+  const [ps,pe]=irRange(irPer,ymd(pa)),prev=sumOf(incIn(ps,pe));
+  const chg=prev?Math.round((total-prev)/prev*100):null;
+  const nd=Math.max(1,Math.round((pd(e<td?e:td)-pd(s))/864e5)+1),past=s<=td;
+  const by={};list.forEach(i=>by[i.src]=(by[i.src]||0)+(+i.amt||0));
+  const order=money.srcs.map(x=>x.k).concat(Object.keys(by).filter(k=>!srcOf(k)));
+  const topK=Object.keys(by).sort((a,b)=>by[b]-by[a])[0];
+  const pn=irPer==='M'?'上月':irPer==='Q'?'上季度':'去年';
+  $('#ir-kpis').innerHTML=`<div class="kpi" style="--cc:var(--accent)"><span class="label">总进项</span><b>${yuan(total)}</b><small>${list.length} 笔</small></div>
+<div class="kpi"><span class="label">比${pn}</span><b class="${chg==null?'':chg>=0?'up':'down'}">${chg==null?'–':(chg>=0?'+':'')+chg+'%'}</b><small>${pn} ${yuan(prev)}</small></div>
+<div class="kpi"><span class="label">${irPer==='M'?'日均':'月均'}</span><b>${past?yuan(irPer==='M'?total/nd:total/Math.max(1,Math.ceil(nd/30.4))):'–'}</b><small>${irPer==='M'?`按 ${nd} 天算`:'按已过月份算'}</small></div>
+<div class="kpi" style="--cc:${topK?srcCol(topK):'var(--line)'}"><span class="label">最大来源</span><b>${topK?esc(srcOf(topK)?.n||'已删除'):'–'}</b><small>${topK&&total?Math.round(by[topK]/total*100)+'%':'&nbsp;'}</small></div>`;
+  const mx=Math.max(1,...Object.values(by));
+  $('#ir-by').innerHTML=Object.keys(by).length?order.filter(k=>by[k]).sort((a,b)=>by[b]-by[a]).map(k=>`<div class="catrow" style="--cc:${srcCol(k)}"><span class="nm"><i></i>${esc(srcOf(k)?.n||'已删除的来源')}</span><span class="track"><span style="width:${by[k]/mx*100}%"></span></span><span class="v">${yuan(by[k])}</span><span class="p">${total?Math.round(by[k]/total*100):0}%</span></div>`).join(''):'<p class="muted">这段时间还没有进项。</p>';
+  let cols=[];
+  const mk=(ds,de,label,title,on)=>{const l=incIn(ds,de),b={};l.forEach(i=>b[i.src]=(b[i.src]||0)+(+i.amt||0));return{label,title,on,sum:sumOf(l),parts:order.filter(k=>b[k]).map(k=>({k,v:b[k]}))}};
+  if(irPer==='M'){const a=pd(s);const n=pd(e).getDate();for(let i=1;i<=n;i++){const d=ymd(new Date(a.getFullYear(),a.getMonth(),i));cols.push(mk(d,d,[1,5,10,15,20,25,30].includes(i)?i:'',`${a.getMonth()+1}/${i}`,d===td))}
+    $('#ir-chart-t').textContent='每天进项'}
+  else{const a=pd(s),n=irPer==='Q'?3:12;for(let m=0;m<n;m++){const ms=new Date(a.getFullYear(),a.getMonth()+m,1),me=new Date(a.getFullYear(),a.getMonth()+m+1,0);cols.push(mk(ymd(ms),ymd(me),(ms.getMonth()+1)+'月',`${ms.getMonth()+1}月`,td.slice(0,7)===ymd(ms).slice(0,7)))}
+    $('#ir-chart-t').textContent='每月进项'}
+  $('#ir-chart').innerHTML=total?stackCols(cols)+`<div class="legend">${order.filter(k=>by[k]).map(k=>`<span style="--cc:${srcCol(k)}"><i></i>${esc(srcOf(k)?.n||'已删除')}</span>`).join('')}</div>`:'';
+}
+$('#ir-seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){irPer=b.dataset.p;renderIncReview()}});
+$('#ir-prev').onclick=()=>irShift(-1);$('#ir-next').onclick=()=>irShift(1);$('#ir-now').onclick=()=>{irAnchor=today();renderIncReview()};
+
+/* ===== 日记 ===== */
+const DEF_DCATS=[{k:'big',n:'重大改变记录',p:9},{k:'family',n:'婚姻家庭日记',p:4},{k:'study',n:'学习日记',p:0},{k:'money',n:'搞钱日记',p:3},{k:'people',n:'人际关系日记',p:7},{k:'idea',n:'创新 idea 日记',p:11}];
+const DPAGE=8;
+let diary={},dfCat='all',dfMonth='all',dfQ='',dPage=1,dEdit=null,dEditCat=null,dEditMood=0,dDelArm=null,dCatEdit=false,dOpen={};
+function ensureDiary(){if(!diary||typeof diary!=='object')diary={};if(!Array.isArray(diary.list))diary.list=[];if(!Array.isArray(diary.cats)||!diary.cats.length)diary.cats=DEF_DCATS.map(c=>({...c}))}
+ensureDiary();
+const dcat=k=>diary.cats.find(c=>c.k===k)||{k:'_',n:'未分类',p:6};
+const dcv=k=>`var(--p${dcat(k).p%NPAL})`;
+const dsort=(a,b)=>a.d!==b.d?(a.d<b.d?1:-1):(a.t||'')<(b.t||'')?1:(a.t||'')>(b.t||'')?-1:(b.cr||0)-(a.cr||0);
+function dFiltered(){const q=dfQ.trim();return diary.list.filter(x=>(dfCat==='all'||x.c===dfCat)&&(dfMonth==='all'||x.d.slice(0,7)===dfMonth)&&(!q||[x.title,x.body,x.future].some(v=>(v||'').includes(q)))).sort(dsort)}
+function stamp(ts){if(!ts)return '';const d=new Date(ts);return `${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`}
+function renderDiary(force){
+  if($('#v-diary').hidden)return;
+  const all=diary.list,cnt={};all.forEach(x=>cnt[x.c]=(cnt[x.c]||0)+1);
+  $('#d-cats').innerHTML=`<button type="button" class="chip" style="--cc:var(--accent)" data-dc="all" aria-pressed="${dfCat==='all'}"><i></i>全部 ${all.length}</button>`+diary.cats.map(c=>`<button type="button" class="chip" style="--cc:${dcv(c.k)}" data-dc="${c.k}" aria-pressed="${dfCat===c.k}"><i></i>${esc(c.n)} ${cnt[c.k]||0}</button>`).join('')+`<button type="button" class="ghost sm" id="d-catedit-btn">${dCatEdit?'完成编辑':'编辑分类'}</button>`;
+  const ce=$('#d-catedit');ce.hidden=!dCatEdit;
+  if(dCatEdit&&(force||!ce.contains(document.activeElement)))ce.innerHTML=diary.cats.map(c=>`<div class="srow2 dce" data-k="${c.k}"><button type="button" class="dsw" style="background:${dcv(c.k)}" data-dca="color" aria-label="换颜色"></button><input class="field" id="dcn-${c.k}" data-dcf="n" value="${esc(c.n)}" maxlength="14" aria-label="分类名称"><button type="button" class="ghost sm danger" data-dca="del">删除</button></div>`).join('')+`<form class="tadd" id="d-catadd"><input class="field" id="d-catnew" placeholder="新分类，例如 旅行日记" maxlength="14" autocomplete="off"><button class="ghost" type="submit">添加</button></form><p class="muted small">点左边色块换颜色。已经写过日记的分类不能删除，可以改名。</p>`;
+  const months=[...new Set(all.map(x=>x.d.slice(0,7)))].sort().reverse();
+  const ms=$('#d-month');const cur0=dfMonth;ms.innerHTML=`<option value="all">全部时间</option>`+months.map(m=>`<option value="${m}">${m.slice(0,4)}年${+m.slice(5)}月</option>`).join('');ms.value=months.includes(cur0)?cur0:'all';dfMonth=ms.value;
+  const list=dFiltered(),pages=Math.max(1,Math.ceil(list.length/DPAGE));if(dPage>pages)dPage=pages;if(dPage<1)dPage=1;
+  const slice=list.slice((dPage-1)*DPAGE,dPage*DPAGE);
+  let html='',lastM='';
+  slice.forEach(x=>{const m=x.d.slice(0,7);if(m!==lastM){html+=`<div class="dmonth">${m.slice(0,4)}年${+m.slice(5)}月</div>`;lastM=m}
+    const dd=pd(x.d),mo=MOODS[(x.mood||0)-1],c=dcat(x.c),open=dOpen[x.id],long=(x.body||'').length>140||(x.body||'').split('\n').length>5;
+    html+=`<article class="dcard" style="--cc:${dcv(x.c)}" data-id="${x.id}">
+<div class="dhead"><span class="dtag">${esc(c.n)}</span><span class="ddate num">${dd.getMonth()+1}月${dd.getDate()}日 周${WK[dd.getDay()]}${x.t?' · '+x.t:''}</span><span class="dmood">${mo?`<span class="mface" style="color:${mo.c}">${face(mo.v)}</span>${mo.n}`:'<span class="muted">未选心情</span>'}</span></div>
+${x.title?`<h3 class="dtitle">${esc(x.title)}</h3>`:''}
+${x.body?`<div class="dbody${long&&!open?' clamp':''}">${esc(x.body)}</div>${long?`<button type="button" class="linkbtn" data-da="more">${open?'收起':'展开全文'}</button>`:''}`:''}
+${x.future?`<div class="dfuture"><span>写给未来的自己</span><p>${esc(x.future)}</p></div>`:''}
+<div class="dfoot"><span class="muted">记录于 ${stamp(x.cr)}${x.up&&x.up-x.cr>60000?` · 修改于 ${stamp(x.up)}`:''}</span><button type="button" class="ghost sm" data-da="edit">修改</button><button type="button" class="ghost sm danger${dDelArm===x.id?' armed':''}" data-da="del">${dDelArm===x.id?'确认删除':'删除'}</button></div></article>`});
+  $('#d-list').innerHTML=html||(all.length?'<div class="empty"><b>没有符合条件的日记</b>换一个分类或时间看看。</div>':'<div class="empty"><b>还没有日记</b>点「写日记」记下今天的第一篇。</div>');
+  $('#d-pager').innerHTML=pages>1?`<button type="button" class="iconbtn" data-pg="-1" ${dPage<=1?'disabled':''} aria-label="上一页">‹</button><span class="num">第 ${dPage} / ${pages} 页 · 共 ${list.length} 篇</span><button type="button" class="iconbtn" data-pg="1" ${dPage>=pages?'disabled':''} aria-label="下一页">›</button>`:(list.length?`<span class="muted">共 ${list.length} 篇</span>`:'');
+}
+function openDiaryEditor(id){dEdit=id||'new';const x=id&&diary.list.find(y=>y.id===id);const now=new Date();
+  dEditCat=x?x.c:(dfCat!=='all'?dfCat:diary.cats[0].k);dEditMood=x?x.mood||0:(day(today()).mood||0);
+  $('#de-title-h').textContent=x?'修改日记':'写日记';
+  $('#de-d').value=x?x.d:today();$('#de-t').value=x?(x.t||''):`${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  $('#de-title').value=x?x.title||'':'';$('#de-body').value=x?x.body||'':'';$('#de-future').value=x?x.future||'':'';
+  renderDeChips();$('#dmodal').hidden=false;setTimeout(()=>$('#de-body').focus(),30)}
+function renderDeChips(){$('#de-cats').innerHTML=diary.cats.map(c=>`<button type="button" class="chip" style="--cc:${dcv(c.k)}" data-dec="${c.k}" aria-pressed="${c.k===dEditCat}"><i></i>${esc(c.n)}</button>`).join('');
+  $('#de-mood').innerHTML=MOODS.map(m=>`<button type="button" class="mood" style="--mc:${m.c}" data-dem="${m.v}" aria-pressed="${dEditMood===m.v}">${face(m.v)}${m.n}</button>`).join('')}
+function closeDiaryEditor(){$('#dmodal').hidden=true;dEdit=null}
+$('#de-cats').addEventListener('click',e=>{const b=e.target.closest('[data-dec]');if(b){dEditCat=b.dataset.dec;renderDeChips()}});
+$('#de-mood').addEventListener('click',e=>{const b=e.target.closest('[data-dem]');if(b){const v=+b.dataset.dem;dEditMood=dEditMood===v?0:v;renderDeChips()}});
+$('#de-cancel').onclick=closeDiaryEditor;
+$('#dmodal').addEventListener('click',e=>{if(e.target.id==='dmodal')closeDiaryEditor()});
+$('#de-form').addEventListener('submit',e=>{e.preventDefault();
+  const body={d:$('#de-d').value||today(),t:$('#de-t').value,c:dEditCat,mood:dEditMood,title:$('#de-title').value.trim(),body:$('#de-body').value.trim(),future:$('#de-future').value.trim()};
+  if(!body.body&&!body.title&&!body.future){flash('写点内容再保存');return}
+  if(dEdit==='new'){diary.list.push({id:'n'+uid(),...body,cr:Date.now()});dPage=1}else{const x=diary.list.find(y=>y.id===dEdit);if(x)Object.assign(x,body,{up:Date.now()})}
+  saveBlob('diary');closeDiaryEditor();renderDiary(true);flash('日记已保存')});
+$('#d-new').onclick=()=>openDiaryEditor(null);
+$('#d-cats').addEventListener('click',e=>{if(e.target.closest('#d-catedit-btn')){dCatEdit=!dCatEdit;renderDiary(true);return}const b=e.target.closest('[data-dc]');if(b){dfCat=b.dataset.dc;dPage=1;renderDiary(true)}});
+$('#d-month').onchange=e=>{dfMonth=e.target.value;dPage=1;renderDiary(true)};
+$('#d-q').addEventListener('input',e=>{dfQ=e.target.value;dPage=1;renderDiary()});
+$('#d-pager').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b)return;dPage+=+b.dataset.pg;renderDiary(true);$('#d-list').scrollIntoView({behavior:'smooth',block:'start'})});
+$('#d-list').addEventListener('click',e=>{const b=e.target.closest('[data-da]');if(!b)return;const id=b.closest('[data-id]').dataset.id,a=b.dataset.da;
+  if(a==='more'){dOpen[id]=!dOpen[id];renderDiary(true)}
+  else if(a==='edit')openDiaryEditor(id);
+  else if(a==='del'){if(dDelArm!==id){dDelArm=id;renderDiary(true);setTimeout(()=>{if(dDelArm===id){dDelArm=null;renderDiary(true)}},3000);return}diary.list=diary.list.filter(x=>x.id!==id);dDelArm=null;saveBlob('diary');renderDiary(true);flash('已删除这篇日记')}});
+$('#d-catedit').addEventListener('input',e=>{if(e.target.dataset.dcf!=='n')return;const c=diary.cats.find(x=>x.k===e.target.closest('[data-k]').dataset.k),v=e.target.value.trim();if(c&&v){c.n=v;saveBlob('diary');renderDiary()}});
+$('#d-catedit').addEventListener('click',e=>{const b=e.target.closest('[data-dca]');if(!b)return;const k=b.closest('[data-k]').dataset.k,c=diary.cats.find(x=>x.k===k);
+  if(b.dataset.dca==='color'){c.p=((+c.p||0)+1)%NPAL}
+  else{const n=diary.list.filter(x=>x.c===k).length;if(n){flash(`「${c.n}」已有 ${n} 篇日记，不能删除，可以改名`);return}if(diary.cats.length<=1){flash('至少要留一个分类');return}diary.cats=diary.cats.filter(x=>x.k!==k);if(dfCat===k)dfCat='all'}
+  saveBlob('diary');renderDiary(true)});
+$('#d-catedit').addEventListener('submit',e=>{e.preventDefault();const v=$('#d-catnew').value.trim();if(!v)return;const used=new Set(diary.cats.map(c=>c.p));let p=0;while(used.has(p)&&p<NPAL-1)p++;diary.cats.push({k:'c'+uid(),n:v,p});saveBlob('diary');renderDiary(true);const n=$('#d-catnew');if(n)n.focus()});
+
 /* ===== page colour ===== */
+
 
 const THEMES=[{k:'green',n:'绿色',c:'#17784A'},{k:'teal',n:'青色',c:'#0F7C80'},{k:'blue',n:'蓝色',c:'#1F5FC4'},{k:'indigo',n:'靛蓝',c:'#3B3FB0'},{k:'purple',n:'紫色',c:'#6A3FD0'},{k:'pink',n:'粉色',c:'#B8336F'},{k:'red',n:'红色',c:'#B3302A'},{k:'orange',n:'橙色',c:'#B4520F'},{k:'gold',n:'金黄',c:'#8A6A00'},{k:'brown',n:'咖啡',c:'#7A4E2A'},{k:'graphite',n:'墨灰',c:'#33383F'}];
 function applyTheme(k){if(!THEMES.some(t=>t.k===k))k='green';
@@ -1457,11 +1642,11 @@ try{applyTheme(localStorage.getItem(LS+'-color')||'green')}catch(e){applyTheme('
 /* ===== shell ===== */
 
 function setTab(t){tab=t;
-  ['record','todo','habit','goal','review'].forEach(k=>{$('#tab-'+k).setAttribute('aria-selected',t===k);$('#v-'+k).hidden=t!==k});
+  ['record','todo','habit','goal','diary','review'].forEach(k=>{$('#tab-'+k).setAttribute('aria-selected',t===k);$('#v-'+k).hidden=t!==k});
   if(t==='review'){rAnchor=rPer==='D'?cur:rAnchor}
   renderAll();window.scrollTo({top:0});
 }
-$('#tab-record').onclick=()=>setTab('record');$('#tab-todo').onclick=()=>setTab('todo');$('#tab-habit').onclick=()=>setTab('habit');$('#tab-goal').onclick=()=>setTab('goal');$('#tab-review').onclick=()=>setTab('review');
+$('#tab-record').onclick=()=>setTab('record');$('#tab-todo').onclick=()=>setTab('todo');$('#tab-habit').onclick=()=>setTab('habit');$('#tab-goal').onclick=()=>setTab('goal');$('#tab-diary').onclick=()=>setTab('diary');$('#tab-review').onclick=()=>setTab('review');
 function go(d){if(noteDate)flushNotes();cur=d;delArm=null;setEditing(null);renderAll();renderMood(true)}
 $('#d-prev').onclick=()=>go(addD(cur,-1));$('#d-next').onclick=()=>go(addD(cur,1));
 $('#d-gotoday').onclick=()=>go(today());$('#d-pick').onchange=e=>{if(e.target.value)go(e.target.value)};
@@ -1480,7 +1665,8 @@ function renderAll(){
   renderDate();renderTimer();renderList();renderDay();renderMood();
   if(tab==='todo')renderTodo();
   if(tab==='habit')renderHabit();
-  if(tab==='goal')renderGoal();
+  if(tab==='goal'){renderGoal();renderIncReview()}
+  if(tab==='diary')renderDiary();
   if(tab==='review'){renderReview();try{localStorage.setItem(LS+'-tab',rPer)}catch(e){}}
 }
 setInterval(()=>{tick();if(tab==='record'&&cur===today()){const n=$('#s-strip .now');if(n)n.style.left=nowM()/14.4+'%'}},1000);
@@ -1498,18 +1684,20 @@ async function init(){
       if(d&&id){
         col=d.collection('data/users/'+id);mode='cloud';setStatus();
         col.onSnapshot(snap=>{
-          const nd={};let nt=null,ns=null,ntk=null,nhb=null,nmo=null;
+          const nd={};let nt=null,ns=null,ntk=null,nhb=null,nmo=null,ndi=null;
           snap.docs.forEach(doc=>{const v=doc.data();if(!v)return;
             if(doc.id==='timer'){nt=v}
             else if(doc.id==='settings'){ns=v}
             else if(doc.id==='tasks'){ntk=v}
             else if(doc.id==='habits'){nhb=v}
             else if(doc.id==='money'){nmo=v}
+            else if(doc.id==='diary'){ndi=v}
             else if(doc.id.startsWith('d-')){nd[doc.id.slice(2)]={entries:Array.isArray(v.entries)?v.entries.map(x=>({...x})):[],mood:v.mood||0,notes:Array.isArray(v.notes)?[...v.notes]:[]}}});
           days=nd;timer=nt&&nt.running?{...nt}:null;if(!setT&&!$('#catmodal').contains(document.activeElement)){setCats(ns&&Array.isArray(ns.cats)?ns.cats.map(c=>({...c})):null);renderTimerChips();renderFormChips();if(!$('#catmodal').hidden)renderCatModal()}
           if(!taskSaveT){tasks=ntk&&Array.isArray(ntk.list)?ntk.list.map(x=>({...x,ss:(x.ss||[]).map(y=>({...y})),tags:[...(x.tags||[])]})):[];trun=ntk&&ntk.run?{...ntk.run}:null}
           if(!('habits' in saveTs)){habits=nhb?JSON.parse(JSON.stringify(nhb)):{list:[],log:{}};ensureHabits()}
           if(!('money' in saveTs)){money=nmo?JSON.parse(JSON.stringify(nmo)):{};ensureMoney()}
+          if(!('diary' in saveTs)){diary=ndi?JSON.parse(JSON.stringify(ndi)):{};ensureDiary()}
           renderAll();if(!editingId&&!$('#mform').contains(document.activeElement))prefillForm();
         },()=>{flash('同步中断，请刷新页面');});
         return;
