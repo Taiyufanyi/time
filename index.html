@@ -516,6 +516,13 @@ details.imp .btns small{margin-right:auto;color:var(--faint);font-size:12px}
 .dce{grid-template-columns:22px minmax(0,1fr) auto}
 #d-catedit{margin-top:12px}
 @media (max-width:640px){.top .tabs button{font-size:13px}.dfilter{grid-template-columns:1fr}}
+#kpis{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
+#kpis .kpi{padding:6px 9px;border-top-width:2px;border-radius:8px}
+#kpis .kpi .label{font-size:11px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#kpis .kpi b{font-size:16px;line-height:1.35}
+#kpis .kpi small{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+#kpis .kpi.zero{opacity:.5}
+@media (max-width:420px){#kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
@@ -1091,8 +1098,8 @@ function renderReview(){
   const T={};allCats().forEach(c=>T[c.k]=0);let sum=0,gap=0,nd=0,ms=0,mn=0;
   const per=ds.map(d=>{const s=stats(d);allCats().forEach(c=>T[c.k]+=s.t[c.k]);sum+=s.sum;gap+=s.gap;if(s.n)nd++;if(s.mood){ms+=s.mood;mn++}return{d,...s}});
   const avg=v=>nd>1?`日均 ${fd(v/nd)}`:'';
-  const K=[...CATS.filter(c=>c.star).map(c=>({n:c.n,v:T[c.k]||0,k:c.k})),{n:'空白未记录',v:gap,k:null}];
-  $('#kpis').innerHTML=K.map(x=>`<div class="kpi" style="${x.k?`--cc:${cv(x.k)}`:''}"><span class="label">${x.n}</span><b>${rPer==='Y'||rPer==='M'?fh(x.v):fd(x.v)}</b><small>${avg(x.v)||'&nbsp;'}</small></div>`).join('')
+  const K=CATS.filter(c=>!c.hidden||T[c.k]).map(c=>({n:c.n,v:T[c.k]||0,k:c.k}));
+  $('#kpis').innerHTML=K.map(x=>`<div class="kpi${x.v?'':' zero'}" style="${x.k?`--cc:${cv(x.k)}`:''}"><span class="label">${x.n}</span><b>${rPer==='Y'||rPer==='M'?fh(x.v):fd(x.v)}</b><small>${avg(x.v)||'&nbsp;'}</small></div>`).join('')
     +`<div class="kpi"><span class="label">平均心情</span><b>${mn?(ms/mn).toFixed(1):'–'}<small style="font-size:13px"> / 5</small></b><small>${mn?`${MOODS[Math.round(ms/mn)-1].n} · ${mn} 天有打分`:'还没有打分'}</small></div>`;
   $('#r-cats').innerHTML=catRows(T,sum,rPer==='D'?1:nd);
   $('#r-cats-aux').textContent=`共记录 ${rPer==='D'?fd(sum):fh(sum)}${rPer!=='D'?` · ${nd} 天有记录`:''}`;
