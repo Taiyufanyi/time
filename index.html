@@ -523,6 +523,38 @@ details.imp .btns small{margin-right:auto;color:var(--faint);font-size:12px}
 #kpis .kpi small{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 #kpis .kpi.zero{opacity:.5}
 @media (max-width:420px){#kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.dinc{display:flex;align-items:baseline;gap:10px}
+.dinc b{font-size:24px;color:var(--accent)}
+.spills{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.spill{font-size:12px;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--cc) 15%,var(--surface));white-space:nowrap}
+.dgs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.dg{font-size:12px;color:var(--warn)}
+.dg.ok{color:var(--p1);font-weight:700}
+.dsum{list-style:none;margin:0;padding:0}
+.dsum li{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:10px;align-items:start;padding:9px 4px;border-bottom:1px solid var(--line)}
+.dsum li.today{background:var(--accent-soft);border-radius:8px}
+.dsum li.tempty{display:block}
+.dsum .dd{font-weight:700;display:flex;flex-direction:column;line-height:1.3}
+.dsum .dd small{font-weight:400;color:var(--faint);font-size:11px}
+.dsum .db{min-width:0}
+.dsum .db .spills{margin-top:0}
+.dsum .db small{display:block;margin-top:4px;font-size:12px;overflow-wrap:anywhere}
+.dsum>li>b{font-size:16px;white-space:nowrap}
+.smtop{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:12px}
+.smtop>div{background:var(--sunk);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column}
+.smtop b{font-size:22px;color:var(--accent)}
+.smtop small{font-size:11px;color:var(--faint)}
+.smgs{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.smg .gbar{margin:4px 0}
+.smg small{font-size:12px;color:var(--muted)}
+.smg.ok .gbar span{background:var(--p1)}
+.smlist{list-style:none;margin:6px 0 0;padding:0}
+.smlist li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.smlist .nt{color:var(--muted);overflow-wrap:anywhere}
+.smtime{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.dsum li.click{cursor:pointer}
+.dsum li.click:hover{background:var(--sunk);border-radius:8px}
+.inclist .d.linkbtn{font-family:var(--f-num);text-decoration:underline;text-underline-offset:3px}
 </style>
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
@@ -618,6 +650,11 @@ details.imp .btns small{margin-right:auto;color:var(--faint);font-size:12px}
         </div>
 
         <div class="panel">
+          <div class="ph"><h2>当日进项</h2><div style="display:flex;gap:6px"><button type="button" class="ghost sm" id="day-inc-sum">看小结</button><button type="button" class="ghost sm" id="day-inc-go">记一笔</button></div></div>
+          <div id="day-inc"></div>
+        </div>
+
+        <div class="panel">
           <div class="ph"><h2>今日心情</h2><span class="aux">打个分，再写 1、2、3 条</span></div>
           <div class="moods" id="moods"></div>
           <ol class="notes" id="notes"></ol>
@@ -692,6 +729,8 @@ details.imp .btns small{margin-right:auto;color:var(--faint);font-size:12px}
         <div><div class="ph"><h2>来源占比</h2></div><div class="cats" id="ir-by"></div></div>
         <div><div class="ph"><h2 id="ir-chart-t">每月进项</h2></div><div id="ir-chart"></div></div>
       </div>
+      <div class="ph" style="margin-top:18px"><h2 id="ir-days-t">每日小结</h2><span class="aux" id="ir-days-aux"></span></div>
+      <ul class="dsum" id="ir-days"></ul>
     </div>
   </section>
 
@@ -764,6 +803,12 @@ details.imp .btns small{margin-right:auto;color:var(--faint);font-size:12px}
     <p class="cm-tip">改名、换颜色、调顺序会马上生效，旧记录跟着一起变。关键词用空格隔开，写事项时按关键词自动选分类。勾了「重点」的分类会显示在复盘页顶部。</p>
     <div id="cm-list" class="cmlist"></div>
     <button type="button" class="ghost" id="cm-add">+ 新增分类</button>
+  </div>
+</div>
+<div class="modal" id="smodal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sm-title">
+    <div class="ph"><div class="wnav"><button type="button" class="iconbtn sm" id="sm-prev" aria-label="前一天">‹</button><h2 id="sm-title">单天小结</h2><button type="button" class="iconbtn sm" id="sm-next" aria-label="后一天">›</button></div><button type="button" class="primary" id="sm-close">关闭</button></div>
+    <div id="sm-body"></div>
   </div>
 </div>
 <div class="modal" id="dmodal" hidden>
@@ -1018,6 +1063,7 @@ function renderDay(){
   $('#s-ticks').innerHTML=ticksHTML();
   $('#s-strip').innerHTML=stripHTML(cur,true);$('#s-strip').classList.toggle('hasf',!!focusK());
   $('#s-aux').textContent=s.n?`${hm(s.a)} – ${hm(s.b)}`:'';
+  if(typeof renderDayInc==='function')renderDayInc();
   $('#facts').innerHTML=`<div><span class="label">已记录</span><b>${fd(s.sum)}</b></div><div><span class="label">空白未记录</span><b class="${s.gap>=60?'warnv':''}">${fd(s.gap)}</b></div><div><span class="label">醒着的时段</span><b>${fd(s.span)}</b></div>${(()=>{const fk=focusK();return fk?`<div class="ffocus" style="--cc:${cv(fk)}"><span class="label">${esc(CAT[fk].n)}</span><b>${fd(s.t[fk]||0)}</b></div>`:''})()}`;$('#facts').classList.toggle('four',!!focusK());
   $('#day-cats').innerHTML=catRows(s.t,s.sum,1);
 }
@@ -1219,7 +1265,7 @@ function closeCats(){$('#catmodal').hidden=true;saveCats();renderTimerChips();re
 document.addEventListener('click',e=>{if(e.target.closest('[data-open-cats]'))openCats()});
 $('#cm-close').onclick=closeCats;
 $('#catmodal').addEventListener('click',e=>{if(e.target.id==='catmodal')closeCats()});
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#dmodal').hidden){closeDiaryEditor();return}if(!$('#txtmodal').hidden)$('#txtmodal').hidden=true;else if(!$('#catmodal').hidden)closeCats()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#smodal').hidden){$('#smodal').hidden=true;return}if(!$('#dmodal').hidden){closeDiaryEditor();return}if(!$('#txtmodal').hidden)$('#txtmodal').hidden=true;else if(!$('#catmodal').hidden)closeCats()});
 function catChanged(){setCats(CATS);saveCats();renderTimerChips();renderFormChips();renderAll()}
 $('#cm-list').addEventListener('input',e=>{const r=e.target.closest('.cmrow'),f=e.target.dataset.f;if(!r||!f)return;const c=CAT[r.dataset.k];
   if(f==='star'){c.star=e.target.checked?1:0;catChanged();return}
@@ -1482,7 +1528,7 @@ function renderGoal(force){
 <div class="label">来源</div><div class="chips">${money.srcs.map(x=>`<button type="button" class="chip" style="--cc:${srcCol(x.k)}" data-iesrc="${x.k}" aria-pressed="${x.k===cs}"><i></i>${esc(x.n)}</button>`).join('')}</div>
 <input class="field" name="note" id="ie-n-${i.id}" value="${esc(i.note||'')}" placeholder="备注" maxlength="40">
 <div class="dacts"><button type="button" class="ghost danger${incDelArm===i.id?' armed':''}" data-ia="del">${incDelArm===i.id?'确认删除':'删除'}</button><button type="button" class="ghost" data-ia="cancel">取消</button><button type="submit" class="primary">保存修改</button></div></form></li>`}
-    return `<li data-iid="${i.id}"><span class="d num">${x.getMonth()+1}/${x.getDate()}</span><span class="sc" style="--cc:${srcCol(i.src)}">${esc(srcOf(i.src)?.n||'已删除')}</span><span class="nt">${esc(i.note||'')}</span><b class="num">${yuan(+i.amt)}</b><button type="button" class="ghost sm" data-ia="edit">修改</button></li>`}).join(''):'<li class="tempty">这段时间还没有记录</li>';}
+    return `<li data-iid="${i.id}"><button type="button" class="d num linkbtn" data-daysum="${i.d}" title="看这一天的小结">${x.getMonth()+1}/${x.getDate()}</button><span class="sc" style="--cc:${srcCol(i.src)}">${esc(srcOf(i.src)?.n||'已删除')}</span><span class="nt">${esc(i.note||'')}</span><b class="num">${yuan(+i.amt)}</b><button type="button" class="ghost sm" data-ia="edit">修改</button></li>`}).join(''):'<li class="tempty">这段时间还没有记录</li>';}
 }
 $('#g-list').addEventListener('click',e=>{
   const ic=e.target.closest('[data-icon]');if(ic){ic.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===ic));return}
@@ -1501,7 +1547,7 @@ $('#g-list').addEventListener('submit',e=>{const f=e.target.closest('[data-gform
   gEdit=null;saveBlob('money');renderGoal(true);flash('目标已保存')});
 $('#inc-form').addEventListener('submit',e=>{e.preventDefault();const amt=+$('#inc-amt').value;if(!(amt>0)){flash('请填金额');return}if(!incSrc){flash('先选一个来源');return}
   const d=$('#inc-date').value||today();money.inc.push({id:'i'+uid(),d,amt:Math.round(amt*100)/100,src:incSrc,note:$('#inc-note').value.trim(),cr:Date.now()});
-  $('#inc-amt').value='';$('#inc-note').value='';saveBlob('money');const ds=rangeOf(gPer,gAnchor);if(d<ds[0]||d>ds[ds.length-1])gAnchor=d;renderGoal(true);flash(`已记 ${yuan(amt)}`)});
+  $('#inc-amt').value='';$('#inc-note').value='';saveBlob('money');const ds=rangeOf(gPer,gAnchor);if(d<ds[0]||d>ds[ds.length-1])gAnchor=d;renderGoal(true);flash(`已记 ${yuan(amt)}`);openDaySum(d)});
 $('#inc-src').addEventListener('click',e=>{if(e.target.closest('[data-srcedit]')){srcEdit=!srcEdit;renderGoal(true);return}const b=e.target.closest('[data-src]');if(b){incSrc=b.dataset.src;renderGoal(true)}});
 $('#src-edit').addEventListener('input',e=>{if(e.target.dataset.sf!=='n')return;const x=srcOf(e.target.closest('[data-sk]').dataset.sk),v=e.target.value.trim();if(x&&v){x.n=v;saveBlob('money');renderGoal()}});
 $('#src-edit').addEventListener('click',e=>{const b=e.target.closest('[data-sa]');if(!b)return;const k=b.closest('[data-sk]').dataset.sk,n=money.inc.filter(i=>i.src===k).length;
@@ -1552,7 +1598,8 @@ function renderIncReview(){
   const pn=irPer==='M'?'上月':irPer==='Q'?'上季度':'去年';
   $('#ir-kpis').innerHTML=`<div class="kpi" style="--cc:var(--accent)"><span class="label">总进项</span><b>${yuan(total)}</b><small>${list.length} 笔</small></div>
 <div class="kpi"><span class="label">比${pn}</span><b class="${chg==null?'':chg>=0?'up':'down'}">${chg==null?'–':(chg>=0?'+':'')+chg+'%'}</b><small>${pn} ${yuan(prev)}</small></div>
-<div class="kpi"><span class="label">${irPer==='M'?'日均':'月均'}</span><b>${past?yuan(irPer==='M'?total/nd:total/Math.max(1,Math.ceil(nd/30.4))):'–'}</b><small>${irPer==='M'?`按 ${nd} 天算`:'按已过月份算'}</small></div>
+<div class="kpi"><span class="label">${irPer==='M'?'日均':'月均'}</span><b>${past?yuan(irPer==='M'?total/nd:total/Math.max(1,Math.ceil(nd/30.4))):'–'}</b><small>${irPer==='M'?`按已过 ${nd} 天算`:'按已过月份算'}</small></div>
+<div class="kpi"><span class="label">${irPer==='M'?'整月日均':'整期日均'}</span><b>${yuan(total/(Math.round((pd(e)-pd(s))/864e5)+1))}</b><small>按 ${Math.round((pd(e)-pd(s))/864e5)+1} 天算</small></div>
 <div class="kpi" style="--cc:${topK?srcCol(topK):'var(--line)'}"><span class="label">最大来源</span><b>${topK?esc(srcOf(topK)?.n||'已删除'):'–'}</b><small>${topK&&total?Math.round(by[topK]/total*100)+'%':'&nbsp;'}</small></div>`;
   const mx=Math.max(1,...Object.values(by));
   $('#ir-by').innerHTML=Object.keys(by).length?order.filter(k=>by[k]).sort((a,b)=>by[b]-by[a]).map(k=>`<div class="catrow" style="--cc:${srcCol(k)}"><span class="nm"><i></i>${esc(srcOf(k)?.n||'已删除的来源')}</span><span class="track"><span style="width:${by[k]/mx*100}%"></span></span><span class="v">${yuan(by[k])}</span><span class="p">${total?Math.round(by[k]/total*100):0}%</span></div>`).join(''):'<p class="muted">这段时间还没有进项。</p>';
@@ -1562,8 +1609,53 @@ function renderIncReview(){
     $('#ir-chart-t').textContent='每天进项'}
   else{const a=pd(s),n=irPer==='Q'?3:12;for(let m=0;m<n;m++){const ms=new Date(a.getFullYear(),a.getMonth()+m,1),me=new Date(a.getFullYear(),a.getMonth()+m+1,0);cols.push(mk(ymd(ms),ymd(me),(ms.getMonth()+1)+'月',`${ms.getMonth()+1}月`,td.slice(0,7)===ymd(ms).slice(0,7)))}
     $('#ir-chart-t').textContent='每月进项'}
+  renderIncDays();
   $('#ir-chart').innerHTML=total?stackCols(cols)+`<div class="legend">${order.filter(k=>by[k]).map(k=>`<span style="--cc:${srcCol(k)}"><i></i>${esc(srcOf(k)?.n||'已删除')}</span>`).join('')}</div>`:'';
 }
+
+/* ===== 单天小结 ===== */
+let smDate=null;
+function openDaySum(d){smDate=d;renderDaySum();$('#smodal').hidden=false}
+function renderDaySum(){const d=smDate,x=pd(d),{l,by,total}=incDaySummary(d),st=stats(d),o=day(d),mo=MOODS[(o.mood||0)-1];
+  $('#sm-title').textContent=`${x.getMonth()+1}月${x.getDate()}日 周${WK[x.getDay()]}`;
+  const mk=money.inc.filter(i=>i.d.slice(0,7)===d.slice(0,7)),mt=sumOf(mk);
+  const work=(st.t.class||0)+(st.t.job||0);
+  const goals=money.goals.filter(g=>g.scope==='D').map(g=>{const got=goalProg(g,[d]),pct=g.target?Math.round(got/g.target*100):0,ok=got>=g.target;
+    return `<div class="smg${ok?' ok':''}"><span>${g.icon||'💰'} ${esc(g.n||'日目标')}</span><div class="gbar"><span style="width:${Math.min(100,pct)}%"></span></div><small>${yuan(got)} / ${yuan(g.target)} · ${pct}%${ok?' · 已达成':` · 还差 ${yuan(g.target-got)}`}</small></div>`}).join('');
+  $('#sm-body').innerHTML=`<div class="smtop"><div><span class="label">当天进项</span><b class="num">${yuan(total)}</b><small>${l.length} 笔</small></div><div><span class="label">${+d.slice(5,7)}月累计</span><b class="num">${yuan(mt)}</b><small>${mk.length} 笔</small></div>${work?`<div><span class="label">搞钱用时</span><b class="num">${fd(work)}</b><small>${total?`约 ${yuan(total/(work/60))}/小时`:'上课 + 兼职'}</small></div>`:''}</div>
+${goals?`<div class="smgs">${goals}</div>`:''}
+${l.length?`<div class="label">来源</div><div class="spills">${srcPills(by)}</div>
+<div class="label" style="margin-top:12px">每一笔</div><ul class="smlist">${l.slice().sort((a,b)=>(a.cr||0)-(b.cr||0)).map(i=>`<li><span class="spill" style="--cc:${srcCol(i.src)}">${esc(srcOf(i.src)?.n||'已删除')}</span><span class="nt">${esc(i.note||'')}</span><b class="num">${yuan(+i.amt)}</b></li>`).join('')}</ul>`:'<p class="muted">这一天没有记进项。</p>'}
+${st.n||mo?`<div class="label" style="margin-top:12px">这一天的时间</div><p class="smtime">已记录 ${fd(st.sum)}${st.t.research?` · 科研学习 ${fd(st.t.research)}`:''}${mo?` · 心情 ${mo.n}`:''}</p>`:''}`;
+}
+$('#sm-prev').onclick=()=>{smDate=addD(smDate,-1);renderDaySum()};$('#sm-next').onclick=()=>{smDate=addD(smDate,1);renderDaySum()};
+$('#sm-close').onclick=()=>{$('#smodal').hidden=true};
+$('#smodal').addEventListener('click',e=>{if(e.target.id==='smodal')$('#smodal').hidden=true});
+document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('li[data-daysum]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openDaySum(b.dataset.daysum)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-daysum]');if(b){e.preventDefault();openDaySum(b.dataset.daysum)}});
+
+/* ===== 每日进项小结 ===== */
+function incDaySummary(d){const l=money.inc.filter(i=>i.d===d),by={};l.forEach(i=>by[i.src]=(by[i.src]||0)+(+i.amt||0));return{l,by,total:sumOf(l)}}
+function srcPills(by){return Object.keys(by).sort((a,b)=>by[b]-by[a]).map(k=>`<span class="spill" style="--cc:${srcCol(k)}">${esc(srcOf(k)?.n||'已删除')} ${yuan(by[k])}</span>`).join('')}
+function dayGoalLine(d,total){const g=money.goals.filter(x=>x.scope==='D');if(!g.length)return '';
+  return g.map(x=>{const got=goalProg(x,[d]),pct=x.target?Math.round(got/x.target*100):0;return `<span class="dg${got>=x.target?' ok':''}">${x.icon||'💰'} ${esc(x.n||'日目标')} ${pct}%</span>`}).join('')}
+function renderDayInc(){const el=$('#day-inc');if(!el)return;const {l,by,total}=incDaySummary(cur);
+  el.innerHTML=`<div class="dinc"><b class="num">${yuan(total)}</b><span class="muted">${l.length?`${l.length} 笔`:'这一天还没有记进项'}</span></div>${l.length?`<div class="spills">${srcPills(by)}</div>`:''}${dayGoalLine(cur,total)?`<div class="dgs">${dayGoalLine(cur,total)}</div>`:''}`}
+$('#day-inc-sum').onclick=()=>openDaySum(cur);
+$('#day-inc-go').onclick=()=>{setTab('goal');const di=$('#inc-date');if(di)di.value=cur;setTimeout(()=>{const a=$('#inc-amt');if(a){a.scrollIntoView({behavior:'smooth',block:'center'});a.focus({preventScroll:true})}},60)};
+function renderIncDays(){const [s,e]=irRange(irPer,irAnchor),td=today(),list=incIn(s,e),el=$('#ir-days');
+  if(irPer==='M'){$('#ir-days-t').textContent='每日小结';
+    const ds=[...new Set(list.map(i=>i.d))].sort().reverse();
+    const nd=Math.max(1,Math.round((pd(e<td?e:td)-pd(s))/864e5)+1),earned=ds.length;
+    $('#ir-days-aux').textContent=s<=td?`${earned} 天有进项 · ${Math.max(0,nd-earned)} 天没有`:'';
+    el.innerHTML=ds.length?ds.map(d=>{const {l,by,total}=incDaySummary(d),x=pd(d),notes=l.map(i=>i.note).filter(Boolean);
+      return `<li class="click${d===td?' today':''}" data-daysum="${d}" role="button" tabindex="0"><span class="dd num">${x.getMonth()+1}/${x.getDate()}<small>周${WK[x.getDay()]}</small></span><div class="db"><div class="spills">${srcPills(by)}</div>${notes.length?`<small class="muted">${esc(notes.join('；'))}</small>`:''}${dayGoalLine(d,total)?`<div class="dgs">${dayGoalLine(d,total)}</div>`:''}</div><b class="num">${yuan(total)}</b></li>`}).join(''):'<li class="tempty">这个月还没有进项</li>'}
+  else{$('#ir-days-t').textContent='每月小结';$('#ir-days-aux').textContent='';
+    const a=pd(s),n=irPer==='Q'?3:12,rows=[];
+    for(let m=0;m<n;m++){const ms=new Date(a.getFullYear(),a.getMonth()+m,1),me=new Date(a.getFullYear(),a.getMonth()+m+1,0),l=incIn(ymd(ms),ymd(me));if(!l.length)continue;const by={};l.forEach(i=>by[i.src]=(by[i.src]||0)+(+i.amt||0));const days=new Set(l.map(i=>i.d)).size;
+      rows.push(`<li><span class="dd num">${ms.getMonth()+1}月<small>${days} 天有进项</small></span><div class="db"><div class="spills">${srcPills(by)}</div></div><b class="num">${yuan(sumOf(l))}</b></li>`)}
+    el.innerHTML=rows.reverse().join('')||'<li class="tempty">这段时间还没有进项</li>'}}
+
 $('#ir-seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){irPer=b.dataset.p;renderIncReview()}});
 $('#ir-prev').onclick=()=>irShift(-1);$('#ir-next').onclick=()=>irShift(1);$('#ir-now').onclick=()=>{irAnchor=today();renderIncReview()};
 
