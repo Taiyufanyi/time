@@ -612,6 +612,12 @@ b.bad,.kpi b.bad{color:var(--warn)}
 .ckr .track span{display:block;height:100%;background:var(--p1)}
 .ckr b{text-align:right}
 @media (max-width:640px){.top .tabs button{font-size:12px;padding:9px 0}}
+.mhead{display:grid;grid-template-columns:6.4em minmax(0,1fr) 28px;gap:6px;align-items:center}
+.mk2{text-align:right;font-weight:700;color:var(--accent)}
+.item{display:flex;flex-direction:column;gap:2px}
+.irow{display:grid;grid-template-columns:minmax(0,1fr) 5.4em 4.8em 28px;gap:6px;align-items:center}
+.ihint{font-size:11px;color:var(--faint);padding-left:2px;min-height:1em}
+.additem{align-self:flex-start}
 </style>
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
@@ -1818,6 +1824,30 @@ $('#d-catedit').addEventListener('click',e=>{const b=e.target.closest('[data-dca
   saveBlob('diary');renderDiary(true)});
 $('#d-catedit').addEventListener('submit',e=>{e.preventDefault();const v=$('#d-catnew').value.trim();if(!v)return;const used=new Set(diary.cats.map(c=>c.p));let p=0;while(used.has(p)&&p<NPAL-1)p++;diary.cats.push({k:'c'+uid(),n:v,p});saveBlob('diary');renderDiary(true);const n=$('#d-catnew');if(n)n.focus()});
 
+/* ===== 食物与运动热量库（每 100 克的大约千卡数，参考常见食物成分表，仅作估算） ===== */
+const FOOD_RAW=`米饭,116,carb,碗,150|糙米饭,111,carb,碗,150|白粥,46,carb,碗,250|小米粥,46,carb,碗,250|杂粮粥,58,carb,碗,250|馒头,223,carb,个,100|花卷,211,carb,个,80|包子,227,carb,个,80|素包子,190,carb,个,80|面条,110,carb,碗,300|米粉,110,carb,碗,300|方便面,473,carb,包,100|饺子,220,carb,个,20|馄饨,150,carb,碗,300|全麦面包,246,carb,片,35|吐司,270,carb,片,35|面包,280,carb,个,80|燕麦片,377,carb,勺,15|玉米,112,carb,根,150|红薯,86,carb,个,200|紫薯,106,carb,个,150|土豆,77,carb,个,150|山药,57,carb,根,200|芋头,81,carb,个,100|油条,388,carb,根,50|煎饼果子,250,carb,份,250|粽子,195,carb,个,150|年糕,154,carb,片,30|饼干,450,other,块,10|
+鸡蛋,144,pro,个,50|水煮蛋,144,pro,个,50|茶叶蛋,150,pro,个,50|鸡蛋白,60,pro,个,30|鸡胸肉,133,pro,块,150|鸡腿,181,pro,个,100|鸡翅,194,pro,个,50|猪瘦肉,143,pro,两,50|五花肉,349,pro,两,50|排骨,264,pro,块,30|牛肉,106,pro,两,50|牛排,190,pro,块,150|羊肉,203,pro,两,50|鱼肉,113,pro,块,100|三文鱼,139,pro,块,100|虾,93,pro,只,15|虾仁,93,pro,两,50|豆腐,82,pro,块,100|豆干,140,pro,块,30|豆浆,31,pro,杯,250|牛奶,54,pro,杯,250|脱脂牛奶,33,pro,杯,250|酸奶,72,pro,杯,150|无糖酸奶,60,pro,杯,150|奶酪,328,pro,片,20|蛋白粉,380,pro,勺,30|火腿肠,212,pro,根,40|毛豆,131,pro,两,50|
+西兰花,36,veg,份,150|生菜,15,veg,份,150|黄瓜,16,veg,根,200|番茄,20,veg,个,150|西红柿,20,veg,个,150|白菜,18,veg,份,150|菠菜,28,veg,份,150|青菜,17,veg,份,150|小白菜,17,veg,份,150|胡萝卜,39,veg,根,100|芹菜,22,veg,份,150|茄子,23,veg,根,250|西葫芦,19,veg,个,250|洋葱,40,veg,个,150|蘑菇,24,veg,份,100|金针菇,32,veg,把,100|木耳,27,veg,份,100|豆芽,18,veg,份,150|南瓜,23,veg,块,150|青椒,22,veg,个,80|莴笋,15,veg,根,200|海带,13,veg,份,100|秋葵,25,veg,根,15|蔬菜沙拉,25,veg,份,200|
+苹果,53,fruit,个,200|香蕉,93,fruit,根,120|橙子,48,fruit,个,200|梨,51,fruit,个,250|葡萄,45,fruit,串,200|西瓜,31,fruit,块,300|草莓,32,fruit,颗,15|猕猴桃,61,fruit,个,80|芒果,35,fruit,个,250|火龙果,55,fruit,个,300|蓝莓,57,fruit,盒,125|桃,42,fruit,个,200|柚子,42,fruit,瓣,50|樱桃,46,fruit,颗,8|菠萝,44,fruit,块,100|哈密瓜,34,fruit,块,200|圣女果,22,fruit,颗,12|橘子,44,fruit,个,100|
+核桃,646,nut,个,10|杏仁,578,nut,把,15|腰果,559,nut,把,15|花生,574,nut,把,15|开心果,631,nut,把,15|瓜子,615,nut,把,20|夏威夷果,710,nut,颗,3|混合坚果,600,nut,包,25|
+食用油,899,other,勺,10|黄油,888,other,块,10|沙拉酱,724,other,勺,15|花生酱,600,other,勺,15|可乐,43,other,罐,330|奶茶,60,other,杯,500|拿铁,45,other,杯,350|美式咖啡,1,other,杯,350|啤酒,32,other,罐,330|红酒,72,other,杯,150|巧克力,586,other,块,20|薯片,548,other,包,70|冰淇淋,127,other,个,80|蛋糕,348,other,块,80|蜂蜜,321,other,勺,15|白糖,400,other,勺,10`;
+const FOODS={};FOOD_RAW.replace(/\n/g,'').split('|').forEach(r=>{const[n,k,c,u,g]=r.split(',');if(n)FOODS[n]={k:+k,c,u,g:+g}});
+const EX_MET={'快走':4.3,'走路':3.5,'散步':3,'慢跑':7,'跑步':9.8,'骑车':6.8,'动感单车':8.5,'游泳':7,'跳绳':11,'瑜伽':2.5,'普拉提':3,'力量训练':5,'撸铁':5,'刷腹':3.8,'腹肌':3.8,'跳操':6,'健身操':6.5,'帕梅拉':6.5,'爬楼梯':8,'羽毛球':5.5,'篮球':6.5,'乒乓球':4,'网球':7.3,'跳舞':5,'拉伸':2.3,'肩颈运动':2.5,'椭圆机':5,'登山':6.5,'爬山':6.5,'HIIT':8,'家务':3};
+const UNIT_RE=/[个碗杯片根勺份块包盒串颗瓣两只罐把]/;
+function findFood(name){name=(name||'').trim();if(!name)return null;const own=(fit.foods||{})[name];if(own)return{...own,own:1,n:name};if(FOODS[name])return{...FOODS[name],n:name};
+  let best=null;Object.keys(FOODS).forEach(k=>{if(name.includes(k)&&(!best||k.length>best.length))best=k});return best?{...FOODS[best],n:best}:null}
+function qtyGrams(q,f){q=String(q||'').trim();if(!q)return 0;const n=parseFloat(q.replace(/[^\d.]/g,''))||(UNIT_RE.test(q)?1:0);if(f&&f.u&&f.g&&UNIT_RE.test(q))return n*f.g;return n}
+function findMET(name){name=(name||'').trim();if(!name)return null;let best=null;Object.keys(EX_MET).forEach(k=>{if(name.includes(k)&&(!best||k.length>best.length))best=k});return best?EX_MET[best]:null}
+const itemKcal=it=>num(it.kcal);
+const mealKcal=m=>Array.isArray(m.items)&&m.items.length?m.items.reduce((a,it)=>a+itemKcal(it),0):num(m.kcal);
+function autoNut(o){const t={};(o.meals||[]).forEach(m=>(m.items||[]).forEach(it=>{const f=findFood(it.n);if(f&&f.c&&it.g)t[f.c]=(t[f.c]||0)+num(it.g)}));return t}
+const nutTotal=(o,k)=>num((o.nut||{})[k])+num(autoNut(o)[k]);
+function calcItem(it){const f=findFood(it.n);it.g=f?Math.round(qtyGrams(it.q,f)):Math.round(qtyGrams(it.q,null));if(!it.m){it.kcal=f&&it.g?Math.round(f.k*it.g/100):(it.kcal&&!f?it.kcal:'')}return f}
+function itemHint(it){const f=findFood(it.n);if(!it.n)return '';if(!f)return '库里没有这个食物：自己填一次热量，下次会自动记住';return `${f.own?'我记住的：':''}${f.n} 约 ${Math.round(f.k)} 千卡/100克${f.u&&f.g?` · 1${f.u}≈${f.g}克`:''}${it.g&&!UNIT_RE.test(it.q||'')?'':it.g?` · 共 ${it.g} 克`:''}`}
+function learnFood(it){if(!it.m||UNIT_RE.test(it.q||''))return;const g=num(it.g),k=num(it.kcal);if(!it.n||!g||!k)return;if(FOODS[it.n.trim()])return;fit.foods=fit.foods||{};fit.foods[it.n.trim()]={k:Math.round(k/g*1000)/10,c:'other'}}
+function exWeight(d){return kg(fday(d).wAM)??(latestW(d)||{}).w??kg(fit.start)??60}
+function calcEx(x,d){const met=findMET(x.name);if(!x.m){x.kcal=met&&num(x.min)?Math.round(met*exWeight(d)*num(x.min)/60):(met?'':x.kcal)}return met}
+
 /* ===== 减肥打卡 ===== */
 const FULL=[{v:5,n:'5分饱'},{v:7,n:'7分饱'},{v:8,n:'8分饱'},{v:10,n:'10分饱'},{v:11,n:'过饱'}];
 const MEALS=[{k:'b',n:'早餐'},{k:'l',n:'午餐'},{k:'d',n:'晚餐'},{k:'s',n:'加餐'}];
@@ -1831,7 +1861,7 @@ const fday=d=>fit.log[d]||fblank();
 function fens(d){const o=fit.log[d]||(fit.log[d]=fblank());['meals','ex','toilet'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});if(!o.ck)o.ck={};if(!o.nut)o.nut={};return o}
 const num=v=>{const n=parseFloat(v);return isFinite(n)?n:0};
 const kg=v=>v===''||v==null||!isFinite(parseFloat(v))?null:parseFloat(v);
-const kin=o=>(o.meals||[]).reduce((a,m)=>a+num(m.kcal),0);
+const kin=o=>(o.meals||[]).reduce((a,m)=>a+mealKcal(m),0);
 const kout=o=>(o.ex||[]).reduce((a,m)=>a+num(m.kcal),0);
 const exMin=o=>(o.ex||[]).reduce((a,m)=>a+num(m.min),0);
 const hasRec=o=>!!(o&&(o.wake||o.sleep||kg(o.wAM)!=null||kg(o.wPM)!=null||(o.meals||[]).length||(o.ex||[]).length||o.water||(o.toilet||[]).length||Object.values(o.ck||{}).some(Boolean)||o.review||o.cond));
@@ -1851,22 +1881,24 @@ function renderFitForms(){const o=fday(fDate);
   $('#bf-basic').innerHTML=`<div class="fgrid">${fField('wake','几点起床','time')}${fField('sleep','几点睡觉','time')}${fField('wAM','早起体重（kg）','number','例如 58.6')}${fField('wPM','睡前体重（kg）','number','例如 59.2')}</div>`;
   $('#bf-checks').innerHTML=CHECKS.map(c=>{const v=(o.ck||{})[c.k]||0;return `<li class="hrow"><span class="hn">${c.n}</span>${c.k==='abs'?`<input class="field absmin" data-bf="absMin" id="bf-absMin" type="number" min="0" inputmode="numeric" value="${esc(o.absMin||'')}" placeholder="分钟" aria-label="刷腹分钟数">`:'<span></span>'}<button type="button" class="hb ok" data-fck="${c.k}" data-v="1" aria-pressed="${v===1}" aria-label="做到">✓</button><button type="button" class="hb no" data-fck="${c.k}" data-v="-1" aria-pressed="${v===-1}" aria-label="没做到">✕</button></li>`}).join('');
   $('#bf-meals').innerHTML=MEALS.map(m=>{const items=(o.meals||[]).map((x,i)=>({x,i})).filter(z=>z.x.slot===m.k);
-    return `<div class="mealg"><div class="mealh"><b>${m.n}</b><button type="button" class="ghost sm" data-addmeal="${m.k}">+ 记一餐</button></div>${items.map(({x,i})=>`<div class="meal" data-mi="${i}">
-<div class="mrow"><input class="field mt" type="time" data-mf="t" id="mf-t-${i}" value="${esc(x.t||'')}" aria-label="用餐时间"><input class="field" data-mf="food" id="mf-f-${i}" value="${esc(x.food||'')}" placeholder="吃了什么" aria-label="吃了什么"><input class="field mk" type="number" min="0" inputmode="numeric" data-mf="kcal" id="mf-k-${i}" value="${esc(x.kcal??'')}" placeholder="千卡" aria-label="热量 千卡"><button type="button" class="xbtn" data-delmeal="${i}" aria-label="删除这餐">✕</button></div>
-<div class="chips full">${FULL.map(f=>`<button type="button" class="chip${f.v===11?' over':''}" data-full="${f.v}" aria-pressed="${x.full===f.v}">${f.n}</button>`).join('')}</div></div>`).join('')}</div>`}).join('');
+    return `<div class="mealg"><div class="mealh"><b>${m.n}</b><button type="button" class="ghost sm" data-addmeal="${m.k}">+ 记一餐</button></div>${items.map(({x,i})=>{if(!Array.isArray(x.items)){x.items=x.food||x.kcal?[{n:x.food||'',q:'',g:0,kcal:x.kcal||'',m:x.kcal?1:0}]:[]}
+      return `<div class="meal" data-mi="${i}"><div class="mhead"><input class="field mt" type="time" data-mf="t" id="mf-t-${i}" value="${esc(x.t||'')}" aria-label="用餐时间"><span class="mk2 num" id="mk-${i}">${Math.round(mealKcal(x))} 千卡</span><button type="button" class="xbtn" data-delmeal="${i}" aria-label="删除这餐">✕</button></div>
+${x.items.map((it,j)=>`<div class="item" data-ii="${j}"><div class="irow"><input class="field" list="foodlist" data-if="n" id="if-n-${i}-${j}" value="${esc(it.n||'')}" placeholder="食物，例如 米饭" aria-label="食物"><input class="field iq" data-if="q" id="if-q-${i}-${j}" value="${esc(it.q||'')}" placeholder="克 或 1碗" aria-label="分量"><input class="field mk" type="number" min="0" inputmode="numeric" data-if="kcal" id="if-k-${i}-${j}" value="${esc(it.kcal??'')}" placeholder="千卡" aria-label="热量 千卡"><button type="button" class="xbtn" data-delitem="${j}" aria-label="删除">✕</button></div><small class="ihint" id="ih-${i}-${j}">${esc(itemHint(it))}</small></div>`).join('')}
+<button type="button" class="ghost sm additem" data-additem>+ 加一样食物</button>
+<div class="chips full">${FULL.map(f=>`<button type="button" class="chip${f.v===11?' over':''}" data-full="${f.v}" aria-pressed="${x.full===f.v}">${f.n}</button>`).join('')}</div></div>`}).join('')}</div>`}).join('')+`<datalist id="foodlist">${[...Object.keys(fit.foods||{}),...Object.keys(FOODS)].map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`;
   $('#bf-water').innerHTML=`<div class="wrow"><button type="button" class="iconbtn" data-water="-1" aria-label="少一杯">−</button><div class="wv"><b class="num">${o.water||0}</b> 杯<small>约 ${(o.water||0)*fit.cup} ml · 每杯 <input class="field cupin" type="number" min="50" step="50" id="bf-cup" data-cup value="${fit.cup}" aria-label="每杯毫升"> ml</small></div><button type="button" class="iconbtn" data-water="1" aria-label="多一杯">+</button></div>`;
   $('#bf-toilet').innerHTML=`<div class="trow"><span><b class="num">${(o.toilet||[]).length}</b> 次</span><button type="button" class="ghost sm" id="bf-addtoilet">+ 记一次</button></div><div class="tlist2">${(o.toilet||[]).map((t,i)=>`<span class="tchip"><input class="field" type="time" data-ti="${i}" id="ti-${i}" value="${esc(t)}" aria-label="时间"><button type="button" class="xbtn" data-delt="${i}" aria-label="删除">✕</button></span>`).join('')}</div>`;
-  $('#bf-nut').innerHTML=`<div class="fgrid five">${NUTS.map(n=>fField('nut.'+n.k,n.n+'（克）','number','')).join('')}</div><div class="nbar" id="bf-nbar"></div><div class="legend" id="bf-nleg"></div>${fField('vit','维生素 / 补充剂吃了什么','text','例如 维生素C、复合B')}`;
-  $('#bf-ex').innerHTML=(o.ex||[]).map((x,i)=>`<div class="mrow" data-ei="${i}"><input class="field" data-ef="name" id="ef-n-${i}" value="${esc(x.name||'')}" placeholder="运动项目，例如 快走" aria-label="运动项目"><input class="field mk" type="number" min="0" inputmode="numeric" data-ef="min" id="ef-m-${i}" value="${esc(x.min??'')}" placeholder="分钟" aria-label="分钟"><input class="field mk" type="number" min="0" inputmode="numeric" data-ef="kcal" id="ef-k-${i}" value="${esc(x.kcal??'')}" placeholder="千卡" aria-label="消耗 千卡"><button type="button" class="xbtn" data-delex="${i}" aria-label="删除">✕</button></div>`).join('')+`<button type="button" class="ghost sm" id="bf-addex">+ 加一项运动</button>`;
+  $('#bf-nut').innerHTML=`<div class="fgrid five">${NUTS.map(n=>fField('nut.'+n.k,n.n+' 补充（克）','number','')).join('')}</div><p class="muted small" style="margin:0 0 8px">三餐里选了库中食物的，会按分类自动算进比例；这里只填三餐里没记到的。</p><div class="nbar" id="bf-nbar"></div><div class="legend" id="bf-nleg"></div>${fField('vit','维生素 / 补充剂吃了什么','text','例如 维生素C、复合B')}`;
+  $('#bf-ex').innerHTML=(o.ex||[]).map((x,i)=>`<div class="mrow" data-ei="${i}"><input class="field" data-ef="name" id="ef-n-${i}" value="${esc(x.name||'')}" placeholder="运动项目，例如 快走" aria-label="运动项目" list="exlist"><input class="field mk" type="number" min="0" inputmode="numeric" data-ef="min" id="ef-m-${i}" value="${esc(x.min??'')}" placeholder="分钟" aria-label="分钟"><input class="field mk" type="number" min="0" inputmode="numeric" data-ef="kcal" id="ef-k-${i}" value="${esc(x.kcal??'')}" placeholder="千卡" aria-label="消耗 千卡"><button type="button" class="xbtn" data-delex="${i}" aria-label="删除">✕</button></div>`).join('')+`<button type="button" class="ghost sm" id="bf-addex">+ 加一项运动</button><p class="muted small" id="bf-exhint">常见运动会按你当天的体重自动估算消耗，数字可以手动改。</p><datalist id="exlist">${Object.keys(EX_MET).map(n=>`<option value="${n}">`).join('')}</datalist>`;
   $('#bf-notes').innerHTML=`<label class="ff">当日身体状况<textarea class="field" data-bf="cond" id="bf-cond" rows="2" placeholder="例如 有点水肿、精神好、经期第 2 天">${esc(o.cond||'')}</textarea></label><label class="ff">当日复盘<textarea class="field" data-bf="review" id="bf-review" rows="3" placeholder="今天做得好的、没做到的、明天怎么调整">${esc(o.review||'')}</textarea></label>`;
 }
 function renderFitCalc(){const o=fday(fDate),i=kin(o),out=kout(o),net=i-out,g=num(fit.kcalGoal);
   const y=fday(addD(fDate,-1)),wa=kg(o.wAM),wp=kg(o.wPM),ya=kg(y.wAM);
   $('#bf-calc').innerHTML=`<div class="smtop"><div><span class="label">摄入</span><b class="num">${Math.round(i)}</b><small>千卡${g?` · 目标 ${g}`:''}</small></div><div><span class="label">运动消耗</span><b class="num">${Math.round(out)}</b><small>千卡 · ${exMin(o)} 分钟</small></div><div><span class="label">净摄入</span><b class="num ${g&&net>g?'bad':''}">${Math.round(net)}</b><small>${g?(net>g?`超出 ${Math.round(net-g)}`:`还剩 ${Math.round(g-net)}`):'千卡'}</small></div></div>
 <p class="smtime">${wa!=null?`早起 ${wa} kg`:'早起体重未填'}${ya!=null&&wa!=null?`（比昨天 ${wa-ya>0?'+':''}${(wa-ya).toFixed(1)}）`:''}${wp!=null?` · 睡前 ${wp} kg`:''}${wa!=null&&wp!=null?`（一天浮动 ${(wp-wa>0?'+':'')}${(wp-wa).toFixed(1)}）`:''}</p>`;
-  const tot=NUTS.reduce((a,n)=>a+num((o.nut||{})[n.k]),0),bar=$('#bf-nbar');
-  if(bar){bar.innerHTML=tot?NUTS.map(n=>{const v=num((o.nut||{})[n.k]);return v?`<span style="flex:${v};background:${n.c}" title="${n.n} ${v} 克"></span>`:''}).join(''):'';bar.hidden=!tot;
-    $('#bf-nleg').innerHTML=tot?NUTS.map(n=>{const v=num((o.nut||{})[n.k]);return v?`<span><i style="background:${n.c}"></i>${n.n} ${Math.round(v/tot*100)}%</span>`:''}).join(''):''}
+  const tot=NUTS.reduce((a,n)=>a+nutTotal(o,n.k),0),bar=$('#bf-nbar');
+  if(bar){bar.innerHTML=tot?NUTS.map(n=>{const v=nutTotal(o,n.k);return v?`<span style="flex:${v};background:${n.c}" title="${n.n} ${v} 克"></span>`:''}).join(''):'';bar.hidden=!tot;
+    $('#bf-nleg').innerHTML=tot?NUTS.map(n=>{const v=nutTotal(o,n.k);return v?`<span><i style="background:${n.c}"></i>${n.n} ${Math.round(v/tot*100)}%</span>`:''}).join(''):''}
 }
 function renderFitGoal(keep){const lw=latestW(today()),t=kg(fit.target),s0=kg(fit.start);
   if(!keep||!$('#bf-goal').contains(document.activeElement))$('#bf-goalform').innerHTML=`<div class="fgrid">${['start','target','kcalGoal'].map(k=>`<label class="ff">${{start:'起始体重（kg）',target:'目标体重（kg）',kcalGoal:'每日净摄入目标（千卡）'}[k]}<input class="field" type="number" step="any" min="0" inputmode="decimal" data-gf="${k}" id="gf-${k}" value="${esc(fit[k]??'')}"></label>`).join('')}</div>`;
@@ -1874,17 +1906,24 @@ function renderFitGoal(keep){const lw=latestW(today()),t=kg(fit.target),s0=kg(fi
   $('#bf-goalbar').innerHTML=t&&s0&&cur!=null?(()=>{const done=s0-cur,need=s0-t,pct=need>0?Math.max(0,Math.min(100,Math.round(done/need*100))):0;return `<div class="gbar"><span style="width:${pct}%"></span></div><div class="gm"><b class="num">${cur} kg</b><span> · 已减 ${done.toFixed(1)} kg · 还差 ${Math.max(0,cur-t).toFixed(1)} kg · ${pct}%</span></div>`})():`<p class="muted">填上起始体重、目标体重，再记录每天早起体重，这里会显示进度。</p>`}
 /* events */
 $('#v-fit').addEventListener('input',e=>{const t=e.target,o=()=>fens(fDate);
-  if(t.dataset.bf){const k=t.dataset.bf,v=t.value;if(k.includes('.')){const[a,b]=k.split('.');o()[a][b]=v}else o()[k]=v;saveFit();renderFitCalc();if(k==='wAM'||k==='wPM')renderFitGoal(true);renderFitReview();return}
+  if(t.dataset.bf){const k=t.dataset.bf,v=t.value;if(k.includes('.')){const[a,b]=k.split('.');o()[a][b]=v}else o()[k]=v;saveFit();renderFitCalc();if(k==='wAM'||k==='wPM'){renderFitGoal(true);(o().ex||[]).forEach((x,i)=>{calcEx(x,fDate);const el=$(`#ef-k-${i}`);if(el&&!x.m)el.value=x.kcal??''});renderFitCalc()}renderFitReview();return}
   if(t.dataset.gf){fit[t.dataset.gf]=t.value;saveFit();renderFitGoal(true);renderFitCalc();renderFitReview();return}
   if(t.dataset.cup!==undefined){fit.cup=Math.max(50,num(t.value)||250);saveFit();return}
+  const ii=t.closest('[data-ii]');if(ii&&t.dataset.if){const mi2=+t.closest('[data-mi]').dataset.mi,j=+ii.dataset.ii,m=o().meals[mi2];const it=m&&m.items&&m.items[j];if(!it)return;const f=t.dataset.if;
+    if(f==='kcal'){it.kcal=t.value;it.m=t.value===''?0:1;learnFood(it)}else{it[f]=t.value;}
+    calcItem(it);if(f!=='kcal'){const k=$(`#if-k-${mi2}-${j}`);if(k&&!it.m)k.value=it.kcal??''}
+    const h=$(`#ih-${mi2}-${j}`);if(h)h.textContent=itemHint(it);const mk=$(`#mk-${mi2}`);if(mk)mk.textContent=Math.round(mealKcal(m))+' 千卡';
+    saveFit();renderFitCalc();renderFitReview();return}
   const mi=t.closest('[data-mi]');if(mi&&t.dataset.mf){const m=o().meals[+mi.dataset.mi];if(m){m[t.dataset.mf]=t.value;saveFit();renderFitCalc();renderFitReview()}return}
-  const ei=t.closest('[data-ei]');if(ei&&t.dataset.ef){const m=o().ex[+ei.dataset.ei];if(m){m[t.dataset.ef]=t.value;saveFit();renderFitCalc();renderFitReview()}return}
+  const ei=t.closest('[data-ei]');if(ei&&t.dataset.ef){const i=+ei.dataset.ei,m=o().ex[i];if(m){const f=t.dataset.ef;m[f]=t.value;if(f==='kcal')m.m=t.value===''?0:1;calcEx(m,fDate);if(f!=='kcal'){const k=$(`#ef-k-${i}`);if(k&&!m.m)k.value=m.kcal??''}saveFit();renderFitCalc();renderFitReview()}return}
   if(t.dataset.ti!==undefined){o().toilet[+t.dataset.ti]=t.value;saveFit();return}});
 const nowHM=()=>{const n=new Date();return `${pad(n.getHours())}:${pad(n.getMinutes())}`};
 $('#v-fit').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!$('#v-fit').contains(b))return;const o=()=>fens(fDate),ds=b.dataset;
   if(ds.fck){const c=o().ck,v=+ds.v;c[ds.fck]=c[ds.fck]===v?0:v}
-  else if(ds.addmeal){const defT={b:'08:00',l:'12:00',d:'18:00',s:'15:00'}[ds.addmeal];o().meals.push({slot:ds.addmeal,t:fDate===today()?nowHM():defT,food:'',kcal:'',full:0});saveFit();renderFit(true);const ms=document.querySelectorAll(`#bf-meals [data-mi="${o().meals.length-1}"] [data-mf="food"]`);if(ms[0])ms[0].focus();return}
+  else if(ds.addmeal){const defT={b:'08:00',l:'12:00',d:'18:00',s:'15:00'}[ds.addmeal];o().meals.push({slot:ds.addmeal,t:fDate===today()?nowHM():defT,items:[{n:'',q:'',g:0,kcal:'',m:0}],full:0});saveFit();renderFit(true);const ms=$(`#if-n-${o().meals.length-1}-0`);if(ms)ms.focus();return}
   else if(ds.delmeal!==undefined){o().meals.splice(+ds.delmeal,1)}
+  else if(ds.additem!==undefined){const i=+b.closest('[data-mi]').dataset.mi,m=o().meals[i];(m.items=m.items||[]).push({n:'',q:'',g:0,kcal:'',m:0});saveFit();renderFit(true);const n=$(`#if-n-${i}-${m.items.length-1}`);if(n)n.focus();return}
+  else if(ds.delitem!==undefined){const m=o().meals[+b.closest('[data-mi]').dataset.mi];m.items.splice(+ds.delitem,1)}
   else if(ds.full){const m=o().meals[+b.closest('[data-mi]').dataset.mi];const v=+ds.full;m.full=m.full===v?0:v}
   else if(ds.water){o().water=Math.max(0,(o().water||0)+ +ds.water)}
   else if(b.id==='bf-addtoilet'){o().toilet.push(fDate===today()?nowHM():'08:00');o().toilet.sort()}
@@ -1937,7 +1976,7 @@ function renderFitReview(){if($('#v-fit').hidden)return;
   ].map(([n,v,s,c])=>`<div class="kpi"><span class="label">${n}</span><b class="num ${c||''}">${v}</b><small>${s||'&nbsp;'}</small></div>`).join('');
   const ckHTML=CHECKS.map(c=>{const r=ckRate(c.k),tot=r.done+r.miss;return `<div class="ckr"><span>${c.n}</span><div class="track"><span style="width:${tot?r.done/tot*100:0}%"></span></div><b class="num">${r.done}/${tot||0}</b></div>`}).join('');
   const fullHTML=FULL.map(f=>`<span class="spill${f.v===11?' over':''}" style="--cc:${f.v===11?'var(--warn)':f.v>=10?'var(--p2)':'var(--p1)'}">${f.n} ${fullC[f.v]||0} 次</span>`).join('');
-  const nutT={};NUTS.forEach(n=>nutT[n.k]=R.reduce((a,o)=>a+num((o.nut||{})[n.k]),0));const nt=Object.values(nutT).reduce((a,b)=>a+b,0);
+  const nutT={};NUTS.forEach(n=>nutT[n.k]=R.reduce((a,o)=>a+nutTotal(o,n.k),0));const nt=Object.values(nutT).reduce((a,b)=>a+b,0);
   const notes=rec.slice().reverse().map(d=>({d,o:fday(d)})).filter(z=>z.o.review||z.o.cond);
   $('#fr-body').innerHTML=`<div class="r2" style="margin-bottom:0"><div><div class="ph"><h2>打卡完成</h2><span class="aux">✓ 天数 / 打卡天数</span></div><div class="ckrs">${ckHTML}</div>
 <div class="ph" style="margin-top:14px"><h2>用餐感受</h2></div><div class="spills">${fullHTML}</div>
