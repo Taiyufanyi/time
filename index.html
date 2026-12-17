@@ -443,7 +443,7 @@ details.imp .btns small{margin-right:auto;color:var(--faint);font-size:12px}
 .inclist b{font-size:14px;white-space:nowrap}
 /* phone: tabs become a bottom bar */
 @media (max-width:640px){
-  .top .tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;border-radius:0;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+  .top .tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;border-radius:0;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
   .top .tabs button{color:var(--muted);padding:9px 0;border-radius:10px;font-size:14px}
   .top .tabs button[aria-selected="true"]{background:var(--accent-soft);color:var(--accent);box-shadow:none;font-weight:700}
   main.wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
@@ -555,6 +555,63 @@ details.imp .btns small{margin-right:auto;color:var(--faint);font-size:12px}
 .dsum li.click{cursor:pointer}
 .dsum li.click:hover{background:var(--sunk);border-radius:8px}
 .inclist .d.linkbtn{font-family:var(--f-num);text-decoration:underline;text-underline-offset:3px}
+/* fit */
+.ff{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);min-width:0}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fgrid.five{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:10px}
+@media (max-width:520px){.fgrid.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#bf-checks .hrow{grid-template-columns:minmax(0,1fr) auto auto auto}
+.absmin{width:5.5em}
+.meals{display:flex;flex-direction:column;gap:14px}
+.mealh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.meal{padding:8px;border-radius:10px;background:var(--sunk);margin-bottom:6px;display:flex;flex-direction:column;gap:6px}
+.mrow{display:grid;grid-template-columns:6.4em minmax(0,1fr) 5em 28px;gap:6px;align-items:center}
+.exl .mrow{grid-template-columns:minmax(0,1fr) 4.6em 4.6em 28px;margin-bottom:6px}
+.mrow .mt{font-family:var(--f-num)}
+.xbtn{border:0;background:none;color:var(--faint);font-size:14px;padding:4px}
+.xbtn:hover{color:var(--warn)}
+.chips.full .chip{padding:3px 10px;font-size:12px}
+.chips.full .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.chips.full .chip.over[aria-pressed="true"]{background:var(--warn);border-color:var(--warn);color:var(--surface)}
+.wrow{display:flex;align-items:center;gap:14px}
+.wv{flex:1;display:flex;flex-direction:column}
+.wv b{font-size:26px;color:var(--accent)}
+.wv small{font-size:12px;color:var(--muted)}
+.cupin{width:4.5em;padding:2px 6px;display:inline-block}
+.trow{display:flex;justify-content:space-between;align-items:center}
+.trow b{font-size:22px;color:var(--accent)}
+.tlist2{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tchip{display:flex;align-items:center;background:var(--sunk);border-radius:8px;padding:2px 2px 2px 4px}
+.tchip input{width:6.2em;padding:3px 6px;font-family:var(--f-num)}
+.nbar{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;background:var(--sunk)}
+b.bad,.kpi b.bad{color:var(--warn)}
+.kpi b.good{color:var(--p1)}
+.wsvg{width:100%;height:auto;display:block}
+.wsvg text{fill:var(--faint);font-size:11px;font-family:var(--f-num)}
+.wsvg .gl{stroke:var(--line);stroke-dasharray:3 4}
+.wsvg path{fill:none;stroke-width:2.2;vector-effect:non-scaling-stroke}
+.wsvg path.am{stroke:var(--accent)}
+.wsvg path.pm{stroke:var(--p2);stroke-dasharray:5 4}
+.wsvg circle{fill:var(--surface);stroke-width:2}
+.wsvg circle.am{stroke:var(--accent)}
+.wsvg circle.pm{stroke:var(--p2)}
+.wsvg .tgt{stroke:var(--p1);stroke-width:1.5;stroke-dasharray:6 4}
+.wsvg .tgtt{fill:var(--p1);font-weight:700}
+.kc{display:flex;flex-direction:column}
+.kbars{position:relative;height:180px;display:flex;align-items:flex-end;gap:3px;border-bottom:1px solid var(--faint)}
+.kcol{flex:1;height:100%;display:flex;align-items:flex-end;gap:1px;min-width:0}
+.kcol span{flex:1;border-radius:2px 2px 0 0;min-height:0}
+.kin{background:var(--accent)}
+.kout{background:var(--p1)}
+.kgoal{position:absolute;left:0;right:0;border-top:2px dashed var(--warn)}
+.kxl{display:flex;gap:3px;font-size:10px;color:var(--faint);font-family:var(--f-num)}
+.kxl b{flex:1;text-align:center;font-weight:500;min-width:0}
+.ckrs{display:flex;flex-direction:column;gap:8px}
+.ckr{display:grid;grid-template-columns:7em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:13px}
+.ckr .track{height:10px;background:var(--sunk);border-radius:5px;overflow:hidden}
+.ckr .track span{display:block;height:100%;background:var(--p1)}
+.ckr b{text-align:right}
+@media (max-width:640px){.top .tabs button{font-size:12px;padding:9px 0}}
 </style>
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
@@ -569,6 +626,7 @@ details.imp .btns small{margin-right:auto;color:var(--faint);font-size:12px}
       <button role="tab" id="tab-todo" aria-selected="false">待办</button>
       <button role="tab" id="tab-habit" aria-selected="false">习惯</button>
       <button role="tab" id="tab-goal" aria-selected="false">目标</button>
+      <button role="tab" id="tab-fit" aria-selected="false">减肥</button>
       <button role="tab" id="tab-diary" aria-selected="false">日记</button>
       <button role="tab" id="tab-review" aria-selected="false">复盘</button>
     </div>
@@ -731,6 +789,39 @@ details.imp .btns small{margin-right:auto;color:var(--faint);font-size:12px}
       </div>
       <div class="ph" style="margin-top:18px"><h2 id="ir-days-t">每日小结</h2><span class="aux" id="ir-days-aux"></span></div>
       <ul class="dsum" id="ir-days"></ul>
+    </div>
+  </section>
+
+  <!-- FIT -->
+  <section class="view" id="v-fit" hidden>
+    <div class="datebar" style="margin-bottom:16px">
+      <h1>减肥打卡</h1>
+      <button class="iconbtn" id="bf-prev" aria-label="前一天">‹</button>
+      <span class="rtitle" id="bf-title"></span>
+      <button class="iconbtn" id="bf-next" aria-label="后一天">›</button>
+      <button class="ghost" id="bf-today">回到今天</button>
+    </div>
+    <div class="panel" id="bf-goal" style="margin-bottom:18px"><div class="ph"><h2>目标体重</h2></div><div id="bf-goalbar"></div><div id="bf-goalform" style="margin-top:12px"></div></div>
+    <div class="grid">
+      <div class="stack">
+        <div class="panel"><div class="ph"><h2>作息与体重</h2></div><div id="bf-basic"></div></div>
+        <div class="panel"><div class="ph"><h2>今日打卡</h2></div><ul class="hlist" id="bf-checks"></ul></div>
+        <div class="panel"><div class="ph"><h2>三餐记录</h2><span class="aux">时间 · 吃了什么 · 热量 · 吃几分饱</span></div><div id="bf-meals" class="meals"></div></div>
+        <div class="panel"><div class="ph"><h2>饮食均衡</h2></div><div id="bf-nut"></div></div>
+      </div>
+      <div class="stack">
+        <div class="panel"><div class="ph"><h2>当日热量汇总</h2></div><div id="bf-calc"></div></div>
+        <div class="panel"><div class="ph"><h2>喝水</h2></div><div id="bf-water"></div></div>
+        <div class="panel"><div class="ph"><h2>上厕所</h2></div><div id="bf-toilet"></div></div>
+        <div class="panel"><div class="ph"><h2>运动</h2><span class="aux">项目 · 分钟 · 消耗千卡</span></div><div id="bf-ex" class="exl"></div></div>
+        <div class="panel"><div class="ph"><h2>身体状况与当日复盘</h2></div><div id="bf-notes" class="stack" style="gap:10px"></div></div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:18px">
+      <div class="rbar" style="margin-bottom:14px"><h2 class="ptitle">减肥复盘</h2><div class="seg" id="fr-seg"><button type="button" data-p="D">日</button><button type="button" data-p="W">周</button><button type="button" data-p="H">半月</button><button type="button" data-p="M">月</button></div><button class="iconbtn" id="fr-prev" aria-label="上一段">‹</button><span id="fr-title" class="rtitle"></span><button class="iconbtn" id="fr-next" aria-label="下一段">›</button><button class="ghost sp" id="fr-now">本期</button></div>
+      <div class="kpis" id="fr-kpis"></div>
+      <div class="r2"><div><div class="ph"><h2 id="fr-wt">体重曲线</h2></div><div id="fr-wchart"></div></div><div><div class="ph"><h2 id="fr-kt">每日热量</h2></div><div id="fr-kchart"></div></div></div>
+      <div id="fr-body"></div>
     </div>
   </section>
 
@@ -907,8 +998,8 @@ const isEmpty=o=>!o.entries.length&&!o.mood&&!(o.notes||[]).some(x=>x&&x.trim())
 
 /* persistence: cloud (private per person) or this browser */
 const LS='timeledger-v1';
-function lsLoad(){try{const o=JSON.parse(localStorage.getItem(LS)||'{}');days=o.days||{};timer=o.timer||null;setCats(o.cats);tasks=Array.isArray(o.tasks)?o.tasks:[];trun=o.trun||null;habits=o.habits||{list:[],log:{}};ensureHabits();money=o.money||{};ensureMoney();diary=o.diary||{};ensureDiary()}catch(e){}}
-function lsSave(){try{localStorage.setItem(LS,JSON.stringify({days,timer,cats:CATS,tasks,trun,habits,money,diary}))}catch(e){flash('浏览器不允许保存，本次记录刷新后会丢失')}}
+function lsLoad(){try{const o=JSON.parse(localStorage.getItem(LS)||'{}');days=o.days||{};timer=o.timer||null;setCats(o.cats);tasks=Array.isArray(o.tasks)?o.tasks:[];trun=o.trun||null;habits=o.habits||{list:[],log:{}};ensureHabits();money=o.money||{};ensureMoney();diary=o.diary||{};ensureDiary();fit=o.fit||{};ensureFit()}catch(e){}}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify({days,timer,cats:CATS,tasks,trun,habits,money,diary,fit}))}catch(e){flash('浏览器不允许保存，本次记录刷新后会丢失')}}
 const q={};
 function enqueue(id,fn){q[id]=(q[id]||Promise.resolve()).then(fn).catch(err=>{
   if(err&&err.code==='unavailable') return new Promise(r=>setTimeout(r,800+Math.random()*800)).then(fn).catch(()=>flash('保存失败，请检查网络后再改一次'));
@@ -1213,12 +1304,13 @@ async function saveFile(name,text,type){
   catch(e){try{await navigator.clipboard.writeText(text);flash('已复制到剪贴板')}catch(_){flash('当前环境无法导出')}}
 }
 const inApp=()=>!!window.plus;
-const backupText=()=>JSON.stringify({app:'timeledger',v:4,cats:CATS,days,tasks,habits,money,diary});
+const backupText=()=>JSON.stringify({app:'timeledger',v:5,cats:CATS,days,tasks,habits,money,diary,fit});
 $('#backup').onclick=()=>{if(inApp())openTxt('backup');else saveFile(`时间复盘备份-${today()}.json`,backupText(),'application/json')};
 $('#restore').onclick=()=>{if(inApp())openTxt('restore');else $('#restore-file').click()};
 function restoreText(txt){
   try{const o=JSON.parse(txt);if(!o||!o.days)throw 0;let n=0;
     if(o.habits&&Array.isArray(o.habits.list)){o.habits.list.forEach(h=>{if(h&&h.id&&!habits.list.some(x=>x.id===h.id))habits.list.push(h)});Object.entries(o.habits.log||{}).forEach(([d,m])=>{const t=habits.log[d]||(habits.log[d]={});Object.entries(m||{}).forEach(([k,v])=>{if(!(k in t))t[k]=v})});saveBlob('habits')}
+    if(o.fit&&o.fit.log){['start','target','kcalGoal','cup'].forEach(k=>{if(o.fit[k]&&!fit[k])fit[k]=o.fit[k]});Object.entries(o.fit.log).forEach(([d,v])=>{if(!hasRec(fit.log[d]))fit.log[d]=v});saveBlob('fit')}
     if(o.diary){(o.diary.cats||[]).forEach(c=>{if(c&&c.k&&!diary.cats.some(x=>x.k===c.k))diary.cats.push(c)});(o.diary.list||[]).forEach(x=>{if(x&&x.id&&!diary.list.some(y=>y.id===x.id))diary.list.push(x)});saveBlob('diary')}
     if(o.money){(o.money.srcs||[]).forEach(x=>{if(x&&x.k&&!srcOf(x.k))money.srcs.push(x)});(o.money.goals||[]).forEach(g=>{if(g&&g.id&&!money.goals.some(x=>x.id===g.id))money.goals.push(g)});(o.money.inc||[]).forEach(i=>{if(i&&i.id&&!money.inc.some(x=>x.id===i.id))money.inc.push(i)});saveBlob('money')}
     if(Array.isArray(o.tasks)){let k=0;o.tasks.forEach(t=>{if(t&&t.id&&t.t&&!tasks.some(x=>x.id===t.id)){tasks.push(t);k++}});if(k)saveTasks()}
@@ -1420,7 +1512,7 @@ function moodDist(dates){const td=today(),c=[0,0,0,0,0,0];let n=0;dates.filter(d
 const DEF_HABITS=['护肤','早睡','控制饮食','早起','吃维生素'];
 let habits={list:[],log:{}},hbWeek=weekKey(today()),hbPer='W',hbAnchor=today(),hbEdit=false,hbDelArm=null;
 const saveTs={};
-function saveBlob(name){clearTimeout(saveTs[name]);saveTs[name]=setTimeout(()=>{delete saveTs[name];if(mode!=='cloud'){lsSave();return}const b=JSON.parse(JSON.stringify(name==='habits'?habits:name==='diary'?diary:money));enqueue(name,()=>col.doc(name).set(b))},300)}
+function saveBlob(name){clearTimeout(saveTs[name]);saveTs[name]=setTimeout(()=>{delete saveTs[name];if(mode!=='cloud'){lsSave();return}const b=JSON.parse(JSON.stringify(name==='habits'?habits:name==='diary'?diary:name==='fit'?fit:money));enqueue(name,()=>col.doc(name).set(b))},300)}
 function ensureHabits(){if(!habits||!Array.isArray(habits.list))habits={list:[],log:{}};if(!habits.log||typeof habits.log!=='object')habits.log={};if(!habits.init){habits.init=1;if(!habits.list.length)habits.list=DEF_HABITS.map((n,i)=>({id:'h'+i,n}))}}
 ensureHabits();
 const hv=(d,id)=>(habits.log[d]||{})[id]||0;
@@ -1726,7 +1818,137 @@ $('#d-catedit').addEventListener('click',e=>{const b=e.target.closest('[data-dca
   saveBlob('diary');renderDiary(true)});
 $('#d-catedit').addEventListener('submit',e=>{e.preventDefault();const v=$('#d-catnew').value.trim();if(!v)return;const used=new Set(diary.cats.map(c=>c.p));let p=0;while(used.has(p)&&p<NPAL-1)p++;diary.cats.push({k:'c'+uid(),n:v,p});saveBlob('diary');renderDiary(true);const n=$('#d-catnew');if(n)n.focus()});
 
+/* ===== 减肥打卡 ===== */
+const FULL=[{v:5,n:'5分饱'},{v:7,n:'7分饱'},{v:8,n:'8分饱'},{v:10,n:'10分饱'},{v:11,n:'过饱'}];
+const MEALS=[{k:'b',n:'早餐'},{k:'l',n:'午餐'},{k:'d',n:'晚餐'},{k:'s',n:'加餐'}];
+const CHECKS=[{k:'diet',n:'控制饮食'},{k:'no18',n:'18点后不进食'},{k:'empty',n:'睡前空腹'},{k:'abs',n:'刷腹'}];
+const NUTS=[{k:'carb',n:'碳水',c:'var(--p3)'},{k:'pro',n:'蛋白质',c:'var(--p9)'},{k:'veg',n:'蔬菜',c:'var(--p1)'},{k:'fruit',n:'水果',c:'var(--p4)'},{k:'nut',n:'坚果',c:'var(--p10)'}];
+let fit={},fDate=today(),fPer='W',fAnchor=today(),fDelArm=null;
+function ensureFit(){if(!fit||typeof fit!=='object')fit={};if(!fit.log||typeof fit.log!=='object')fit.log={};if(!fit.cup)fit.cup=250}
+ensureFit();
+const fblank=()=>({wake:'',sleep:'',wAM:'',wPM:'',meals:[],ex:[],water:0,toilet:[],ck:{},absMin:'',nut:{},vit:'',cond:'',review:''});
+const fday=d=>fit.log[d]||fblank();
+function fens(d){const o=fit.log[d]||(fit.log[d]=fblank());['meals','ex','toilet'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});if(!o.ck)o.ck={};if(!o.nut)o.nut={};return o}
+const num=v=>{const n=parseFloat(v);return isFinite(n)?n:0};
+const kg=v=>v===''||v==null||!isFinite(parseFloat(v))?null:parseFloat(v);
+const kin=o=>(o.meals||[]).reduce((a,m)=>a+num(m.kcal),0);
+const kout=o=>(o.ex||[]).reduce((a,m)=>a+num(m.kcal),0);
+const exMin=o=>(o.ex||[]).reduce((a,m)=>a+num(m.min),0);
+const hasRec=o=>!!(o&&(o.wake||o.sleep||kg(o.wAM)!=null||kg(o.wPM)!=null||(o.meals||[]).length||(o.ex||[]).length||o.water||(o.toilet||[]).length||Object.values(o.ck||{}).some(Boolean)||o.review||o.cond));
+function latestW(upTo){const ds=Object.keys(fit.log).filter(d=>d<=upTo).sort().reverse();for(const d of ds){const w=kg(fit.log[d].wAM)??kg(fit.log[d].wPM);if(w!=null)return{d,w}}return null}
+function saveFit(){saveBlob('fit')}
+/* inputs */
+function fField(key,label,type,ph,extra){const o=fday(fDate);const v=key.includes('.')?(o[key.split('.')[0]]||{})[key.split('.')[1]]:o[key];
+  return `<label class="ff">${label}<input class="field" data-bf="${key}" id="bf-${key.replace('.','-')}" type="${type}" ${type==='number'?'step="any" inputmode="decimal" min="0"':''} value="${esc(v??'')}" placeholder="${ph||''}" ${extra||''}></label>`}
+function renderFit(force){
+  if($('#v-fit').hidden)return;
+  const x=pd(fDate);$('#bf-title').textContent=`${x.getMonth()+1}月${x.getDate()}日 周${WK[x.getDay()]}`;$('#bf-today').hidden=fDate===today();
+  const fe=document.activeElement,keep=!force&&fe&&$('#v-fit').contains(fe)&&fe.matches('input,textarea,select');
+  if(!keep)renderFitForms();
+  renderFitCalc();renderFitGoal(keep);renderFitReview();
+}
+function renderFitForms(){const o=fday(fDate);
+  $('#bf-basic').innerHTML=`<div class="fgrid">${fField('wake','几点起床','time')}${fField('sleep','几点睡觉','time')}${fField('wAM','早起体重（kg）','number','例如 58.6')}${fField('wPM','睡前体重（kg）','number','例如 59.2')}</div>`;
+  $('#bf-checks').innerHTML=CHECKS.map(c=>{const v=(o.ck||{})[c.k]||0;return `<li class="hrow"><span class="hn">${c.n}</span>${c.k==='abs'?`<input class="field absmin" data-bf="absMin" id="bf-absMin" type="number" min="0" inputmode="numeric" value="${esc(o.absMin||'')}" placeholder="分钟" aria-label="刷腹分钟数">`:'<span></span>'}<button type="button" class="hb ok" data-fck="${c.k}" data-v="1" aria-pressed="${v===1}" aria-label="做到">✓</button><button type="button" class="hb no" data-fck="${c.k}" data-v="-1" aria-pressed="${v===-1}" aria-label="没做到">✕</button></li>`}).join('');
+  $('#bf-meals').innerHTML=MEALS.map(m=>{const items=(o.meals||[]).map((x,i)=>({x,i})).filter(z=>z.x.slot===m.k);
+    return `<div class="mealg"><div class="mealh"><b>${m.n}</b><button type="button" class="ghost sm" data-addmeal="${m.k}">+ 记一餐</button></div>${items.map(({x,i})=>`<div class="meal" data-mi="${i}">
+<div class="mrow"><input class="field mt" type="time" data-mf="t" id="mf-t-${i}" value="${esc(x.t||'')}" aria-label="用餐时间"><input class="field" data-mf="food" id="mf-f-${i}" value="${esc(x.food||'')}" placeholder="吃了什么" aria-label="吃了什么"><input class="field mk" type="number" min="0" inputmode="numeric" data-mf="kcal" id="mf-k-${i}" value="${esc(x.kcal??'')}" placeholder="千卡" aria-label="热量 千卡"><button type="button" class="xbtn" data-delmeal="${i}" aria-label="删除这餐">✕</button></div>
+<div class="chips full">${FULL.map(f=>`<button type="button" class="chip${f.v===11?' over':''}" data-full="${f.v}" aria-pressed="${x.full===f.v}">${f.n}</button>`).join('')}</div></div>`).join('')}</div>`}).join('');
+  $('#bf-water').innerHTML=`<div class="wrow"><button type="button" class="iconbtn" data-water="-1" aria-label="少一杯">−</button><div class="wv"><b class="num">${o.water||0}</b> 杯<small>约 ${(o.water||0)*fit.cup} ml · 每杯 <input class="field cupin" type="number" min="50" step="50" id="bf-cup" data-cup value="${fit.cup}" aria-label="每杯毫升"> ml</small></div><button type="button" class="iconbtn" data-water="1" aria-label="多一杯">+</button></div>`;
+  $('#bf-toilet').innerHTML=`<div class="trow"><span><b class="num">${(o.toilet||[]).length}</b> 次</span><button type="button" class="ghost sm" id="bf-addtoilet">+ 记一次</button></div><div class="tlist2">${(o.toilet||[]).map((t,i)=>`<span class="tchip"><input class="field" type="time" data-ti="${i}" id="ti-${i}" value="${esc(t)}" aria-label="时间"><button type="button" class="xbtn" data-delt="${i}" aria-label="删除">✕</button></span>`).join('')}</div>`;
+  $('#bf-nut').innerHTML=`<div class="fgrid five">${NUTS.map(n=>fField('nut.'+n.k,n.n+'（克）','number','')).join('')}</div><div class="nbar" id="bf-nbar"></div><div class="legend" id="bf-nleg"></div>${fField('vit','维生素 / 补充剂吃了什么','text','例如 维生素C、复合B')}`;
+  $('#bf-ex').innerHTML=(o.ex||[]).map((x,i)=>`<div class="mrow" data-ei="${i}"><input class="field" data-ef="name" id="ef-n-${i}" value="${esc(x.name||'')}" placeholder="运动项目，例如 快走" aria-label="运动项目"><input class="field mk" type="number" min="0" inputmode="numeric" data-ef="min" id="ef-m-${i}" value="${esc(x.min??'')}" placeholder="分钟" aria-label="分钟"><input class="field mk" type="number" min="0" inputmode="numeric" data-ef="kcal" id="ef-k-${i}" value="${esc(x.kcal??'')}" placeholder="千卡" aria-label="消耗 千卡"><button type="button" class="xbtn" data-delex="${i}" aria-label="删除">✕</button></div>`).join('')+`<button type="button" class="ghost sm" id="bf-addex">+ 加一项运动</button>`;
+  $('#bf-notes').innerHTML=`<label class="ff">当日身体状况<textarea class="field" data-bf="cond" id="bf-cond" rows="2" placeholder="例如 有点水肿、精神好、经期第 2 天">${esc(o.cond||'')}</textarea></label><label class="ff">当日复盘<textarea class="field" data-bf="review" id="bf-review" rows="3" placeholder="今天做得好的、没做到的、明天怎么调整">${esc(o.review||'')}</textarea></label>`;
+}
+function renderFitCalc(){const o=fday(fDate),i=kin(o),out=kout(o),net=i-out,g=num(fit.kcalGoal);
+  const y=fday(addD(fDate,-1)),wa=kg(o.wAM),wp=kg(o.wPM),ya=kg(y.wAM);
+  $('#bf-calc').innerHTML=`<div class="smtop"><div><span class="label">摄入</span><b class="num">${Math.round(i)}</b><small>千卡${g?` · 目标 ${g}`:''}</small></div><div><span class="label">运动消耗</span><b class="num">${Math.round(out)}</b><small>千卡 · ${exMin(o)} 分钟</small></div><div><span class="label">净摄入</span><b class="num ${g&&net>g?'bad':''}">${Math.round(net)}</b><small>${g?(net>g?`超出 ${Math.round(net-g)}`:`还剩 ${Math.round(g-net)}`):'千卡'}</small></div></div>
+<p class="smtime">${wa!=null?`早起 ${wa} kg`:'早起体重未填'}${ya!=null&&wa!=null?`（比昨天 ${wa-ya>0?'+':''}${(wa-ya).toFixed(1)}）`:''}${wp!=null?` · 睡前 ${wp} kg`:''}${wa!=null&&wp!=null?`（一天浮动 ${(wp-wa>0?'+':'')}${(wp-wa).toFixed(1)}）`:''}</p>`;
+  const tot=NUTS.reduce((a,n)=>a+num((o.nut||{})[n.k]),0),bar=$('#bf-nbar');
+  if(bar){bar.innerHTML=tot?NUTS.map(n=>{const v=num((o.nut||{})[n.k]);return v?`<span style="flex:${v};background:${n.c}" title="${n.n} ${v} 克"></span>`:''}).join(''):'';bar.hidden=!tot;
+    $('#bf-nleg').innerHTML=tot?NUTS.map(n=>{const v=num((o.nut||{})[n.k]);return v?`<span><i style="background:${n.c}"></i>${n.n} ${Math.round(v/tot*100)}%</span>`:''}).join(''):''}
+}
+function renderFitGoal(keep){const lw=latestW(today()),t=kg(fit.target),s0=kg(fit.start);
+  if(!keep||!$('#bf-goal').contains(document.activeElement))$('#bf-goalform').innerHTML=`<div class="fgrid">${['start','target','kcalGoal'].map(k=>`<label class="ff">${{start:'起始体重（kg）',target:'目标体重（kg）',kcalGoal:'每日净摄入目标（千卡）'}[k]}<input class="field" type="number" step="any" min="0" inputmode="decimal" data-gf="${k}" id="gf-${k}" value="${esc(fit[k]??'')}"></label>`).join('')}</div>`;
+  const cur=lw?lw.w:null;
+  $('#bf-goalbar').innerHTML=t&&s0&&cur!=null?(()=>{const done=s0-cur,need=s0-t,pct=need>0?Math.max(0,Math.min(100,Math.round(done/need*100))):0;return `<div class="gbar"><span style="width:${pct}%"></span></div><div class="gm"><b class="num">${cur} kg</b><span> · 已减 ${done.toFixed(1)} kg · 还差 ${Math.max(0,cur-t).toFixed(1)} kg · ${pct}%</span></div>`})():`<p class="muted">填上起始体重、目标体重，再记录每天早起体重，这里会显示进度。</p>`}
+/* events */
+$('#v-fit').addEventListener('input',e=>{const t=e.target,o=()=>fens(fDate);
+  if(t.dataset.bf){const k=t.dataset.bf,v=t.value;if(k.includes('.')){const[a,b]=k.split('.');o()[a][b]=v}else o()[k]=v;saveFit();renderFitCalc();if(k==='wAM'||k==='wPM')renderFitGoal(true);renderFitReview();return}
+  if(t.dataset.gf){fit[t.dataset.gf]=t.value;saveFit();renderFitGoal(true);renderFitCalc();renderFitReview();return}
+  if(t.dataset.cup!==undefined){fit.cup=Math.max(50,num(t.value)||250);saveFit();return}
+  const mi=t.closest('[data-mi]');if(mi&&t.dataset.mf){const m=o().meals[+mi.dataset.mi];if(m){m[t.dataset.mf]=t.value;saveFit();renderFitCalc();renderFitReview()}return}
+  const ei=t.closest('[data-ei]');if(ei&&t.dataset.ef){const m=o().ex[+ei.dataset.ei];if(m){m[t.dataset.ef]=t.value;saveFit();renderFitCalc();renderFitReview()}return}
+  if(t.dataset.ti!==undefined){o().toilet[+t.dataset.ti]=t.value;saveFit();return}});
+const nowHM=()=>{const n=new Date();return `${pad(n.getHours())}:${pad(n.getMinutes())}`};
+$('#v-fit').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!$('#v-fit').contains(b))return;const o=()=>fens(fDate),ds=b.dataset;
+  if(ds.fck){const c=o().ck,v=+ds.v;c[ds.fck]=c[ds.fck]===v?0:v}
+  else if(ds.addmeal){const defT={b:'08:00',l:'12:00',d:'18:00',s:'15:00'}[ds.addmeal];o().meals.push({slot:ds.addmeal,t:fDate===today()?nowHM():defT,food:'',kcal:'',full:0});saveFit();renderFit(true);const ms=document.querySelectorAll(`#bf-meals [data-mi="${o().meals.length-1}"] [data-mf="food"]`);if(ms[0])ms[0].focus();return}
+  else if(ds.delmeal!==undefined){o().meals.splice(+ds.delmeal,1)}
+  else if(ds.full){const m=o().meals[+b.closest('[data-mi]').dataset.mi];const v=+ds.full;m.full=m.full===v?0:v}
+  else if(ds.water){o().water=Math.max(0,(o().water||0)+ +ds.water)}
+  else if(b.id==='bf-addtoilet'){o().toilet.push(fDate===today()?nowHM():'08:00');o().toilet.sort()}
+  else if(ds.delt!==undefined){o().toilet.splice(+ds.delt,1)}
+  else if(b.id==='bf-addex'){o().ex.push({name:'',min:'',kcal:''});saveFit();renderFit(true);const n=$(`#ef-n-${o().ex.length-1}`);if(n)n.focus();return}
+  else if(ds.delex!==undefined){o().ex.splice(+ds.delex,1)}
+  else return;
+  saveFit();renderFit(true)});
+function fGo(d){fDate=d;renderFit(true)}
+$('#bf-prev').onclick=()=>fGo(addD(fDate,-1));$('#bf-next').onclick=()=>fGo(addD(fDate,1));$('#bf-today').onclick=()=>fGo(today());
+/* review */
+function fRange(){const a=pd(fAnchor);if(fPer==='D')return [fAnchor];if(fPer==='W')return rangeOf('W',fAnchor);
+  if(fPer==='H'){const y=a.getFullYear(),m=a.getMonth(),last=new Date(y,m+1,0).getDate(),s=a.getDate()<=15?1:16,e=a.getDate()<=15?15:last,out=[];for(let i=s;i<=e;i++)out.push(ymd(new Date(y,m,i)));return out}
+  return rangeOf('M',fAnchor)}
+function fTitle(){const a=pd(fAnchor);if(fPer==='D')return `${a.getMonth()+1}月${a.getDate()}日 周${WK[a.getDay()]}`;if(fPer==='H')return `${a.getFullYear()}年${a.getMonth()+1}月${a.getDate()<=15?'上半月':'下半月'}`;return perTitle(fPer,fAnchor)}
+function fShift(n){const a=pd(fAnchor);if(fPer==='D')a.setDate(a.getDate()+n);else if(fPer==='W')a.setDate(a.getDate()+7*n);else if(fPer==='H'){if(a.getDate()<=15){if(n>0)a.setDate(16);else{a.setDate(0);a.setDate(16)}}else{if(n>0){a.setDate(1);a.setMonth(a.getMonth()+1)}else a.setDate(1)}}else{a.setDate(1);a.setMonth(a.getMonth()+n)}fAnchor=ymd(a);renderFitReview()}
+const hm2m=s=>{if(!s)return null;const[h,m]=s.split(':').map(Number);return h*60+m};
+const avgClock=(arr,night)=>{const v=arr.map(hm2m).filter(x=>x!=null).map(x=>night&&x<720?x+1440:x);if(!v.length)return '–';const a=Math.round(v.reduce((s,x)=>s+x,0)/v.length)%1440;return `${pad(Math.floor(a/60))}:${pad(a%60)}`};
+function weightChart(days){const W=640,H=200,L=38,R=12,T=12,B=24,n=days.length;
+  const am=days.map(d=>kg(fday(d).wAM)),pm=days.map(d=>kg(fday(d).wPM)),t=kg(fit.target);
+  const vals=[...am,...pm].filter(v=>v!=null);if(!vals.length)return '<p class="muted">这段时间还没有体重记录。</p>';
+  let lo=Math.min(...vals),hi=Math.max(...vals);if(t!=null&&t>=lo-3&&t<=hi+3){lo=Math.min(lo,t);hi=Math.max(hi,t)}lo=Math.floor((lo-0.3)*2)/2;hi=Math.ceil((hi+0.3)*2)/2;if(hi-lo<1)hi=lo+1;
+  const x=i=>L+(n===1?0.5:i/(n-1))*(W-L-R),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+  const step=(hi-lo)<=3?0.5:(hi-lo)<=8?1:2;let g='';for(let v=lo;v<=hi+1e-9;v+=step)g+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v.toFixed(step<1?1:0)}</text>`;
+  const line=(arr,cls)=>{let p='',pen=false,dots='';arr.forEach((v,i)=>{if(v==null){pen=false;return}p+=`${pen?'L':'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`;pen=true;dots+=`<circle class="${cls}" cx="${x(i)}" cy="${y(v)}" r="${n>20?2.5:3.5}"><title>${+days[i].slice(5,7)}/${+days[i].slice(8)} ${v} kg</title></circle>`});return `<path class="${cls}" d="${p}"/>${dots}`};
+  const ls=n>16?Math.ceil(n/8):1;let xl='';days.forEach((d,i)=>{if(i%ls===0||i===n-1)xl+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${+d.slice(5,7)}/${+d.slice(8)}</text>`});
+  const tl=t!=null&&t>=lo&&t<=hi?`<line class="tgt" x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}"/><text class="tgtt" x="${W-R}" y="${y(t)-5}" text-anchor="end">目标 ${t}</text>`:'';
+  return `<svg class="wsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="体重曲线">${g}${tl}${line(pm,'pm')}${line(am,'am')}${xl}</svg><div class="legend"><span><i style="background:var(--accent)"></i>早起体重</span><span><i style="background:var(--p2)"></i>睡前体重</span>${tl?'<span><i style="background:var(--p1)"></i>目标</span>':''}</div>`}
+function kcalChart(days){const data=days.map(d=>({d,i:kin(fday(d)),o:kout(fday(d))}));const max=Math.max(1,...data.map(v=>Math.max(v.i,v.o)),num(fit.kcalGoal));if(!data.some(v=>v.i||v.o))return '<p class="muted">这段时间还没有热量记录。</p>';
+  const g=num(fit.kcalGoal),n=data.length,ls=n>16?Math.ceil(n/8):1;
+  return `<div class="kc"><div class="kbars">${g?`<i class="kgoal" style="bottom:${g/max*100}%" title="每日目标 ${g}"></i>`:''}${data.map(v=>`<div class="kcol" title="${+v.d.slice(5,7)}/${+v.d.slice(8)} 摄入 ${Math.round(v.i)} · 消耗 ${Math.round(v.o)}"><span class="kin" style="height:${v.i/max*100}%"></span><span class="kout" style="height:${v.o/max*100}%"></span></div>`).join('')}</div><div class="kxl">${data.map((v,i)=>`<b>${i%ls===0?+v.d.slice(8):''}</b>`).join('')}</div></div><div class="legend"><span><i style="background:var(--accent)"></i>摄入</span><span><i style="background:var(--p1)"></i>运动消耗</span>${g?'<span><i style="background:var(--warn)"></i>每日目标</span>':''}</div>`}
+function renderFitReview(){if($('#v-fit').hidden)return;
+  document.querySelectorAll('#fr-seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===fPer));$('#fr-title').textContent=fTitle();
+  const ds=fRange(),td=today(),past=ds.filter(d=>d<=td),rec=past.filter(d=>hasRec(fit.log[d])),R=rec.map(fday);
+  const chartDays=fPer==='D'?Array.from({length:14},(_,i)=>addD(fAnchor,i-13)):ds;
+  $('#fr-wchart').innerHTML=weightChart(chartDays);$('#fr-kchart').innerHTML=kcalChart(chartDays);
+  $('#fr-wt').textContent=fPer==='D'?'体重曲线（近 14 天）':'体重曲线';$('#fr-kt').textContent=fPer==='D'?'热量（近 14 天）':'每日热量';
+  const ams=ds.map(d=>kg(fday(d).wAM)).filter(v=>v!=null);const dw=ams.length>1?ams[ams.length-1]-ams[0]:null;
+  const avg=f=>R.length?R.reduce((a,o)=>a+f(o),0)/R.length:0;
+  const ckRate=k=>{const done=R.filter(o=>(o.ck||{})[k]===1).length,miss=R.filter(o=>(o.ck||{})[k]===-1).length;return{done,miss}};
+  const fullC={};R.forEach(o=>(o.meals||[]).forEach(m=>{if(m.full)fullC[m.full]=(fullC[m.full]||0)+1}));
+  if(!R.length){$('#fr-kpis').innerHTML='';$('#fr-body').innerHTML='<div class="empty"><b>这段时间还没有记录</b>在上面记下体重、三餐和运动，这里会自动汇总。</div>';return}
+  $('#fr-kpis').innerHTML=[
+    ['体重变化',dw==null?'–':`${dw>0?'+':''}${dw.toFixed(1)} kg`,fPer==='D'?(kg(R[0].wAM)!=null?`早起 ${R[0].wAM} kg`:''):`${ams.length} 天有早起体重`,dw!=null&&dw<0?'good':dw>0?'bad':''],
+    ['日均摄入',Math.round(avg(kin))+'',`千卡${fit.kcalGoal?` · 目标 ${fit.kcalGoal}`:''}`],
+    ['日均运动消耗',Math.round(avg(kout))+'',`千卡 · 共 ${R.reduce((a,o)=>a+exMin(o),0)} 分钟`],
+    ['日均喝水',avg(o=>o.water||0).toFixed(1)+' 杯',`约 ${Math.round(avg(o=>o.water||0)*fit.cup)} ml`],
+    ['平均起床',avgClock(R.map(o=>o.wake),false),'睡觉 '+avgClock(R.map(o=>o.sleep),true)],
+    ['日均上厕所',avg(o=>(o.toilet||[]).length).toFixed(1)+' 次',`${R.length} 天有记录`]
+  ].map(([n,v,s,c])=>`<div class="kpi"><span class="label">${n}</span><b class="num ${c||''}">${v}</b><small>${s||'&nbsp;'}</small></div>`).join('');
+  const ckHTML=CHECKS.map(c=>{const r=ckRate(c.k),tot=r.done+r.miss;return `<div class="ckr"><span>${c.n}</span><div class="track"><span style="width:${tot?r.done/tot*100:0}%"></span></div><b class="num">${r.done}/${tot||0}</b></div>`}).join('');
+  const fullHTML=FULL.map(f=>`<span class="spill${f.v===11?' over':''}" style="--cc:${f.v===11?'var(--warn)':f.v>=10?'var(--p2)':'var(--p1)'}">${f.n} ${fullC[f.v]||0} 次</span>`).join('');
+  const nutT={};NUTS.forEach(n=>nutT[n.k]=R.reduce((a,o)=>a+num((o.nut||{})[n.k]),0));const nt=Object.values(nutT).reduce((a,b)=>a+b,0);
+  const notes=rec.slice().reverse().map(d=>({d,o:fday(d)})).filter(z=>z.o.review||z.o.cond);
+  $('#fr-body').innerHTML=`<div class="r2" style="margin-bottom:0"><div><div class="ph"><h2>打卡完成</h2><span class="aux">✓ 天数 / 打卡天数</span></div><div class="ckrs">${ckHTML}</div>
+<div class="ph" style="margin-top:14px"><h2>用餐感受</h2></div><div class="spills">${fullHTML}</div>
+${nt?`<div class="ph" style="margin-top:14px"><h2>饮食比例</h2><span class="aux">按克数</span></div><div class="nbar">${NUTS.map(n=>nutT[n.k]?`<span style="flex:${nutT[n.k]};background:${n.c}"></span>`:'').join('')}</div><div class="legend">${NUTS.map(n=>nutT[n.k]?`<span><i style="background:${n.c}"></i>${n.n} ${Math.round(nutT[n.k]/nt*100)}%</span>`:'').join('')}</div><p class="muted small">坚果日均 ${Math.round(nutT.nut/R.length)} 克</p>`:''}</div>
+<div><div class="ph"><h2>${fPer==='D'?'当日复盘':'复盘记录'}</h2></div>${notes.length?`<ul class="notelist" style="margin:0">${notes.map(z=>{const x=pd(z.d);return `<li><b>${x.getMonth()+1}/${x.getDate()} 周${WK[x.getDay()]}</b>${z.o.cond?`<p>身体：${esc(z.o.cond)}</p>`:''}${z.o.review?`<p>${esc(z.o.review)}</p>`:''}</li>`}).join('')}</ul>`:'<p class="muted">还没有写复盘。</p>'}</div></div>`;
+}
+$('#fr-seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){fPer=b.dataset.p;renderFitReview()}});
+$('#fr-prev').onclick=()=>fShift(-1);$('#fr-next').onclick=()=>fShift(1);$('#fr-now').onclick=()=>{fAnchor=today();renderFitReview()};
+
 /* ===== page colour ===== */
+
 
 
 const THEMES=[{k:'green',n:'绿色',c:'#17784A'},{k:'teal',n:'青色',c:'#0F7C80'},{k:'blue',n:'蓝色',c:'#1F5FC4'},{k:'indigo',n:'靛蓝',c:'#3B3FB0'},{k:'purple',n:'紫色',c:'#6A3FD0'},{k:'pink',n:'粉色',c:'#B8336F'},{k:'red',n:'红色',c:'#B3302A'},{k:'orange',n:'橙色',c:'#B4520F'},{k:'gold',n:'金黄',c:'#8A6A00'},{k:'brown',n:'咖啡',c:'#7A4E2A'},{k:'graphite',n:'墨灰',c:'#33383F'}];
@@ -1741,11 +1963,11 @@ try{applyTheme(localStorage.getItem(LS+'-color')||'green')}catch(e){applyTheme('
 /* ===== shell ===== */
 
 function setTab(t){tab=t;
-  ['record','todo','habit','goal','diary','review'].forEach(k=>{$('#tab-'+k).setAttribute('aria-selected',t===k);$('#v-'+k).hidden=t!==k});
+  ['record','todo','habit','goal','fit','diary','review'].forEach(k=>{$('#tab-'+k).setAttribute('aria-selected',t===k);$('#v-'+k).hidden=t!==k});
   if(t==='review'){rAnchor=rPer==='D'?cur:rAnchor}
   renderAll();window.scrollTo({top:0});
 }
-$('#tab-record').onclick=()=>setTab('record');$('#tab-todo').onclick=()=>setTab('todo');$('#tab-habit').onclick=()=>setTab('habit');$('#tab-goal').onclick=()=>setTab('goal');$('#tab-diary').onclick=()=>setTab('diary');$('#tab-review').onclick=()=>setTab('review');
+$('#tab-record').onclick=()=>setTab('record');$('#tab-todo').onclick=()=>setTab('todo');$('#tab-habit').onclick=()=>setTab('habit');$('#tab-goal').onclick=()=>setTab('goal');$('#tab-diary').onclick=()=>setTab('diary');$('#tab-fit').onclick=()=>setTab('fit');$('#tab-review').onclick=()=>setTab('review');
 function go(d){if(noteDate)flushNotes();cur=d;delArm=null;setEditing(null);renderAll();renderMood(true)}
 $('#d-prev').onclick=()=>go(addD(cur,-1));$('#d-next').onclick=()=>go(addD(cur,1));
 $('#d-gotoday').onclick=()=>go(today());$('#d-pick').onchange=e=>{if(e.target.value)go(e.target.value)};
@@ -1766,6 +1988,7 @@ function renderAll(){
   if(tab==='habit')renderHabit();
   if(tab==='goal'){renderGoal();renderIncReview()}
   if(tab==='diary')renderDiary();
+  if(tab==='fit')renderFit();
   if(tab==='review'){renderReview();try{localStorage.setItem(LS+'-tab',rPer)}catch(e){}}
 }
 setInterval(()=>{tick();if(tab==='record'&&cur===today()){const n=$('#s-strip .now');if(n)n.style.left=nowM()/14.4+'%'}},1000);
@@ -1783,7 +2006,7 @@ async function init(){
       if(d&&id){
         col=d.collection('data/users/'+id);mode='cloud';setStatus();
         col.onSnapshot(snap=>{
-          const nd={};let nt=null,ns=null,ntk=null,nhb=null,nmo=null,ndi=null;
+          const nd={};let nt=null,ns=null,ntk=null,nhb=null,nmo=null,ndi=null,nfi=null;
           snap.docs.forEach(doc=>{const v=doc.data();if(!v)return;
             if(doc.id==='timer'){nt=v}
             else if(doc.id==='settings'){ns=v}
@@ -1791,12 +2014,14 @@ async function init(){
             else if(doc.id==='habits'){nhb=v}
             else if(doc.id==='money'){nmo=v}
             else if(doc.id==='diary'){ndi=v}
+            else if(doc.id==='fit'){nfi=v}
             else if(doc.id.startsWith('d-')){nd[doc.id.slice(2)]={entries:Array.isArray(v.entries)?v.entries.map(x=>({...x})):[],mood:v.mood||0,notes:Array.isArray(v.notes)?[...v.notes]:[]}}});
           days=nd;timer=nt&&nt.running?{...nt}:null;if(!setT&&!$('#catmodal').contains(document.activeElement)){setCats(ns&&Array.isArray(ns.cats)?ns.cats.map(c=>({...c})):null);renderTimerChips();renderFormChips();if(!$('#catmodal').hidden)renderCatModal()}
           if(!taskSaveT){tasks=ntk&&Array.isArray(ntk.list)?ntk.list.map(x=>({...x,ss:(x.ss||[]).map(y=>({...y})),tags:[...(x.tags||[])]})):[];trun=ntk&&ntk.run?{...ntk.run}:null}
           if(!('habits' in saveTs)){habits=nhb?JSON.parse(JSON.stringify(nhb)):{list:[],log:{}};ensureHabits()}
           if(!('money' in saveTs)){money=nmo?JSON.parse(JSON.stringify(nmo)):{};ensureMoney()}
           if(!('diary' in saveTs)){diary=ndi?JSON.parse(JSON.stringify(ndi)):{};ensureDiary()}
+          if(!('fit' in saveTs)){fit=nfi?JSON.parse(JSON.stringify(nfi)):{};ensureFit()}
           renderAll();if(!editingId&&!$('#mform').contains(document.activeElement))prefillForm();
         },()=>{flash('同步中断，请刷新页面');});
         return;
